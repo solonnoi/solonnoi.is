@@ -64,10 +64,10 @@ const Index = () => {
             Sólon Nói Sindrason
           </h1>
           <p className="mb-2 text-sm md:text-base text-white/90 italic animate-slide-down opacity-0" style={{ animationDelay: "0.4s" }}>
-            "Tækni með hjartað"
+            "Þetta reddast"
           </p>
           <p className="mb-6 text-base md:text-lg text-white/90 animate-slide-down opacity-0" style={{ animationDelay: "0.6s" }}>
-            Partner @ Ceto Innovation | Predictive-Maintenance & Data Science
+            Software Engineer with an Electrical Engineering background
           </p>
           <button
             className="bg-white text-nordic-gray-900 py-2.5 px-5 rounded-full font-medium flex items-center gap-2 mx-auto hover:bg-nordic-blue hover:text-white transition-colors animate-slide-down opacity-0"
@@ -89,7 +89,7 @@ const Index = () => {
           <div className="flex flex-col md:flex-row items-center gap-8">
             <div className="w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden shadow-lg shrink-0">
               <img
-                src="https://source.unsplash.com/photo-1472099645785-5658abf4ff4e"
+                src="/solon.jpg"
                 alt="Sólon Nói Sindrason"
                 className="w-full h-full object-cover"
               />
@@ -100,7 +100,7 @@ const Index = () => {
                 Icelandic-born, now based in Copenhagen. I specialize in turning data into reliable infrastructure solutions through intelligent predictive maintenance.
               </p>
               <p className="text-nordic-gray-600 dark:text-nordic-gray-300">
-                I'm passionate about combining my electrical engineering background with software development to create impactful solutions for critical infrastructure systems. When I'm not coding, you might find me competing in cyclocross races or exploring Scandinavian design.
+                I'm passionate about combining my electrical engineering background with software development to create impactful solutions for critical infrastructure systems. When I'm not coding, you might find me cycling through Denmark's scenic routes or playing Padel with friends.
               </p>
             </div>
           </div>
@@ -144,16 +144,16 @@ const Index = () => {
             
             <TimelineItem
               period="2024 - present"
-              title="SCADA Specialist"
+              title="Automation Specialist"
               company="EFLA Consulting Engineers"
-              description="Designing and implementing SCADA systems using Honeywell EBI and Angular.js for critical infrastructure monitoring and control."
+              description="Designing and implementing SCADA systems using Honeywell EBI for critical infrastructure monitoring and control and some web development in Angular.js ."
             />
             
             <TimelineItem
               period="2022 - 2023"
               title="Electrical Design Intern"
               company="EFLA Consulting Engineers"
-              description="Designed electrical and lighting systems for commercial and residential projects. Focused on energy efficiency and sustainability."
+              description="Designed electrical and lighting systems for commercial and residential projects. Focused on drawing schematics and making sure they met local codes and standards."
             />
             
             <TimelineItem
@@ -195,25 +195,32 @@ const Index = () => {
             className="flex overflow-x-auto pb-4 scrollbar-hidden gap-4"
           >
             <ProjectCard
-              title="District-Heat AI Dashboard"
+              title="Predictive maintenance in District-Heating"
               description="Predictive analytics platform for monitoring district heating networks using machine learning for anomaly detection."
-              technologies={["Next.js", "Python", "Machine Learning", "TimeSeries DB"]}
-              imageUrl="https://source.unsplash.com/photo-1482938289607-e9573fc25ebb"
+              technologies={["QGIS", "Python", "Machine Learning", "Corrossion Prediction"]}
+              imageUrl="/ceto.png"
             />
             
             <ProjectCard
               title="Keflavík Airport SCADA"
-              description="Real-time monitoring system for critical airport infrastructure using Honeywell EBI and Angular."
-              technologies={["Honeywell EBI", "Angular", "SCADA", "TypeScript"]}
-              imageUrl="https://source.unsplash.com/photo-1483058712412-4245e9b90334"
+              description="Real-time monitoring system for critical airport infrastructure using Honeywell EBI."
+              technologies={["Honeywell EBI", "SCADA", "Design"]}
+              imageUrl="/kef.avif"
+            />
+
+            <ProjectCard
+              title="Commissioning Manager at Keflavík Airport"
+              description="I was part of the team that was in charge of commissioning the new terminal at Keflavík Airport, ensuring all systems were operational and met safety standards."
+              technologies={["Project management", "Communication", "Commissioning"]}
+              imageUrl="/kef2.jpg"
             />
             
-            <ProjectCard
-              title="Spark e-Racing Telemetry App"
-              description="Mobile application for real-time analysis of electric racing vehicle telemetry data."
-              technologies={["Flutter", "Dart", "Firebase", "WebSockets"]}
-              imageUrl="https://source.unsplash.com/photo-1470813740244-df37b8c1edcb"
-            />
+            {/* <ProjectCard
+              title="Team Spark E-Racing"
+              description="Team Spark is a student-led Formula Student team from the University of Iceland, focusing on electric racing car development. I was part of the suspension and electrical design teams."
+              technologies={["CAD", "Carbon laying", "Suspension Design"]}
+              imageUrl="/spark.jpeg"
+            /> */}
           </div>
         </div>
       </section>
@@ -229,13 +236,20 @@ const Index = () => {
               <ProgressBar name="React/Next.js" percentage={85} />
               <ProgressBar name="Angular" percentage={80} />
               <ProgressBar name="Python" percentage={85} />
+              <ProgressBar name="Real-Time computing" percentage={85} />
+              <ProgressBar name="Figma" percentage={70} />
+              <ProgressBar name="Electrical Design" percentage={85} />
             </div>
             
             <div>
               <ProgressBar name="SQL" percentage={75} />
-              <ProgressBar name="Flutter" percentage={70} />
+              <ProgressBar name="Machine Learning" percentage={80} />
+              <ProgressBar name="Data Analysis" percentage={90} />
+
               <ProgressBar name="MATLAB" percentage={80} />
               <ProgressBar name="SCADA/Honeywell" percentage={85} />
+              <ProgressBar name="Formal Specifications in Software" percentage={70} />
+              <ProgressBar name="Archimate" percentage={85} />
             </div>
           </div>
         </div>
@@ -256,7 +270,7 @@ const Index = () => {
                 <span className="text-nordic-blue font-medium">2024 - Present</span>
               </div>
               <p className="mt-2 text-sm text-nordic-gray-600 dark:text-nordic-gray-400">
-                Specializing in AI and Infrastructure Systems
+                Specializing in Software Engineering
               </p>
             </div>
             
@@ -269,7 +283,7 @@ const Index = () => {
                 <span className="text-nordic-blue font-medium">2019 - 2023</span>
               </div>
               <p className="mt-2 text-sm text-nordic-gray-600 dark:text-nordic-gray-400">
-                Thesis: "Predictive Maintenance for Critical Infrastructure"
+                Focused on Computer Engineering in EE and Software Engineering in CS
               </p>
             </div>
           </div>

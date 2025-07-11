@@ -23,7 +23,7 @@ export default function ContactCard() {
       </a>
       
       <a
-        href="https://linkedin.com/in/"
+        href="https://www.linkedin.com/in/s%C3%B3lon-n%C3%B3i-sindrason-a18a40125/"
         target="_blank"
         rel="noopener noreferrer"
         className="flex items-center gap-2 text-sm text-nordic-gray-700 dark:text-nordic-gray-300 hover:text-nordic-blue dark:hover:text-nordic-blue transition-colors"
@@ -34,7 +34,7 @@ export default function ContactCard() {
       </a>
       
       <a
-        href="#"
+        href="/CV_en.pdf"
         download
         className="flex items-center gap-2 text-sm font-medium text-white bg-nordic-blue px-3 py-1.5 rounded-md hover:bg-nordic-blue/90 transition-colors"
         aria-label="Download CV"
