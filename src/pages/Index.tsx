@@ -239,17 +239,19 @@ const Index = () => {
               <ProgressBar name="Real-Time computing" percentage={85} />
               <ProgressBar name="Figma" percentage={70} />
               <ProgressBar name="Electrical Design" percentage={85} />
+              <ProgressBar name="Project Management" percentage={90} />
+              <ProgressBar name="AI Tools" percentage={80} />
             </div>
             
             <div>
               <ProgressBar name="SQL" percentage={75} />
               <ProgressBar name="Machine Learning" percentage={80} />
               <ProgressBar name="Data Analysis" percentage={90} />
-
               <ProgressBar name="MATLAB" percentage={80} />
               <ProgressBar name="SCADA/Honeywell" percentage={85} />
               <ProgressBar name="Formal Specifications in Software" percentage={70} />
-              <ProgressBar name="Archimate" percentage={85} />
+              <ProgressBar name="System Integration" percentage={70} />
+              <ProgressBar name="Multi-Agent Planning" percentage={80} />
             </div>
           </div>
         </div>
