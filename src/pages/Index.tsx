@@ -304,17 +304,17 @@ const Index = () => {
             />
             
             <Badge
-              title="Editor-in-Chief of Raflost"
+              title="Editor-in-Chief of Raflost -  An Electrical Engineering Student Magazine"
               icon={<Edit className="w-8 h-8 text-nordic-blue" />}
             />
             
             <Badge
-              title="Captain of 'The Academia'"
+              title="Captain of 'The Academia' - High School Tech club"
               icon={<School className="w-8 h-8 text-nordic-blue" />}
             />
             
             <Badge
-              title="Co-founder Ceto Innovation"
+              title="Co-founder Ceto Innovation "
               icon={<Code className="w-8 h-8 text-nordic-blue" />}
             />
           </div>
