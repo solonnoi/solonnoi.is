@@ -1,0 +1,24 @@
+name: Deploy to Solon Server
+
+on:
+  push:
+    branches: [ main ]      # trigger on every push to main
+  workflow_dispatch:        # …and allow manual “Run workflow”
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code (optional — keeps logs useful)
+        uses: actions/checkout@v4
+
+      - name: Run deploy script on droplet
+        uses: appleboy/ssh-action@v1.2.2   # latest as of Mar 2025 :contentReference[oaicite:0]{index=0}
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          port: 22
+          script: |
+            /usr/local/bin/deploy-solon.sh
