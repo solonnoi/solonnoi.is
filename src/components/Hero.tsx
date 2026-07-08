@@ -51,6 +51,8 @@ export default function Hero() {
                 <span>{time} local</span>
               </>
             )}
+            <span aria-hidden="true">·</span>
+            <span className="text-[var(--amber)]">M.Sc. done Aug 2026 — open to roles</span>
           </p>
 
           <div className="reveal space-y-5">

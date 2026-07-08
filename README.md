@@ -1,73 +1,27 @@
-# Welcome to your Lovable project
+# solonnoi.is
 
-## Project info
+My personal CV/portfolio site: [solonnoi.is](https://solonnoi.is)
 
-**URL**: https://lovable.dev/projects/635795bd-bdaf-48e3-b852-ded517ba05ed
+React + TypeScript + Vite + Tailwind. Single page, no backend. Originally scaffolded with Lovable, since rewritten by hand.
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/635795bd-bdaf-48e3-b852-ded517ba05ed) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Running it
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev      # dev server on localhost:8080
+npm run build    # production build into dist/
 ```
 
-**Edit a file directly in GitHub**
+## Editing content
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Everything I'd actually want to change (jobs, projects, skills, contact info, copy) lives in one file: `src/data/content.ts`. The components in `src/components/` just handle layout — one per section.
 
-**Use GitHub Codespaces**
+The CV pdf is at `public/CV_en.pdf`, the portrait at `public/solon.jpg`.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Deploying
 
-## What technologies are used for this project?
+Pushing to `main` triggers a GitHub Action that runs the deploy script on the server. That's it.
 
-This project is built with:
+## There is a terminal
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/635795bd-bdaf-48e3-b852-ded517ba05ed) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Press ` anywhere on the site, or click the prompt in the footer. Start with `help`. If a command tells you permission denied, you know what to do.

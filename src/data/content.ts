@@ -44,11 +44,12 @@ export const hero = {
 export const about = {
   paragraphs: [
     "I'm an Icelandic engineer based in Copenhagen with a combined background in electrical engineering and computer science. I like systems you can walk up to and touch: airport automation, district heating pipes, sensors on walls, cameras on Raspberry Pis. Most of my work sits on the boundary between software and the physical world.",
-    "At EFLA Consulting Engineers I've worked as an automation engineer since 2022 — commissioning manager for a major automation expansion at Keflavík International Airport, SCADA/BMS delivery in Honeywell EBI, and digital twins in Autodesk Tandem. At Ceto Innovation, a DTU-based startup, I built a machine-learning predictive maintenance system for district heating that predicted a real pipe failure in the field.",
+    "At EFLA Consulting Engineers I've worked as an automation engineer since 2022 — full-time for two years, part-time since starting my master's — commissioning manager for a major automation expansion at Keflavík International Airport, SCADA/BMS delivery in Honeywell EBI, and digital twins in Autodesk Tandem. At Ceto Innovation, a DTU-based startup, I built a machine-learning predictive maintenance system for district heating that predicted a real pipe failure in the field.",
     "I'm currently completing an M.Sc. in Computer Science and Engineering at DTU, focused on distributed real-time systems, embedded/IoT, and machine learning. My thesis is a low-power AR and computer vision system for industrial maintenance. Off the clock: former national champion in cyclocross (2019) and member of Iceland's national cycling team, 2017–2019.",
   ],
   facts: [
     { label: "Base", value: "Copenhagen, DK" },
+    { label: "Availability", value: "Finishing my M.Sc. in August 2026 — open to roles" },
     { label: "Origin", value: "Reykjavík, IS" },
     { label: "Degrees", value: "B.Sc. EE + B.Sc. CS, M.Sc. in progress (DTU)" },
     { label: "Languages", value: "Icelandic (native), English (C2), Danish (B1), German (A2)" },
@@ -71,7 +72,7 @@ export const experience: ExperienceItem[] = [
     period: "May 2022 — Present",
     title: "Automation Engineer",
     organization: "EFLA Consulting Engineers · Iceland",
-    blurb: "Engineering consultancy delivering automation, BMS, SCADA, and operational systems.",
+    blurb: "Engineering consultancy delivering automation, BMS, SCADA, and operational systems. Full-time until 2024, part-time alongside the M.Sc. since.",
     details: [
       "Commissioning manager for a major automation system expansion at Keflavík International Airport — testing, documentation, troubleshooting, reliability checks, coordination, and system handover.",
       "Designed, configured, and deployed SCADA/BMS solutions in Honeywell EBI for real-time monitoring and control of building infrastructure.",
@@ -223,7 +224,7 @@ export type EducationItem = {
 
 export const education: EducationItem[] = [
   {
-    period: "Sep 2024 — Present",
+    period: "Sep 2024 — Aug 2026 (expected)",
     title: "M.Sc. Computer Science and Engineering",
     organization: "Technical University of Denmark, Kongens Lyngby",
     details: [
