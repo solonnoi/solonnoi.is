@@ -1,0 +1,61 @@
+import { ArrowUpRight, Download, Github, Linkedin, Mail, Phone } from "lucide-react";
+import Section from "./Section";
+import { site } from "@/data/content";
+
+const linkClass =
+  "flex items-center justify-between gap-3 rounded-xl border border-[var(--border-color)] px-4 py-3 text-sm text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-strong)] hover:text-[var(--text-primary)]";
+
+export default function Contact() {
+  return (
+    <Section
+      id="contact"
+      index="06"
+      kicker="Contact"
+      title="Let's build something that runs in the real world."
+      copy="Industrial software, predictive maintenance, embedded systems, SCADA, digital twins — or engineering roles that span software and hardware. Reach out."
+      tinted
+    >
+      <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:max-w-3xl">
+        <a href={`mailto:${site.email}`} className={`reveal ${linkClass}`}>
+          <span className="flex items-center gap-3">
+            <Mail size={16} className="text-[var(--accent)]" aria-hidden="true" />
+            {site.email}
+          </span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+        <a href={`tel:${site.phoneDK.replace(/\s/g, "")}`} className={`reveal ${linkClass}`}>
+          <span className="flex items-center gap-3">
+            <Phone size={16} className="text-[var(--accent)]" aria-hidden="true" />
+            {site.phoneDK} (DK)
+          </span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+        <a href={site.linkedin} target="_blank" rel="noreferrer" className={`reveal ${linkClass}`}>
+          <span className="flex items-center gap-3">
+            <Linkedin size={16} className="text-[var(--accent)]" aria-hidden="true" />
+            linkedin.com/in/solonnoi
+          </span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+        <a href={site.github} target="_blank" rel="noreferrer" className={`reveal ${linkClass}`}>
+          <span className="flex items-center gap-3">
+            <Github size={16} className="text-[var(--accent)]" aria-hidden="true" />
+            github.com/solonnoi
+          </span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+        <a
+          href={site.cvPath}
+          download
+          className="reveal flex items-center justify-between gap-3 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-[var(--accent-foreground)] transition-transform hover:-translate-y-0.5 sm:col-span-2"
+        >
+          <span className="flex items-center gap-3">
+            <Download size={16} aria-hidden="true" />
+            Download CV (PDF)
+          </span>
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </Section>
+  );
+}
