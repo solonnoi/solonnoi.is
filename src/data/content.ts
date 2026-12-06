@@ -17,14 +17,12 @@ export const site = {
   domain: "solonnoi.is",
 };
 
+// Root-relative so the same links work from the case-study pages.
 export const navigation = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#education" },
-  { label: "Skills", href: "#skills" },
-  { label: "Play", href: "#play" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const hero = {
@@ -116,7 +114,29 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
+export type Media = {
+  src: string;
+  alt: string;
+  /** Intrinsic size, so the page reserves the space before the image loads. */
+  width: number;
+  height: number;
+  caption?: string;
+};
+
+export type CaseStudySection = {
+  heading: string;
+  body?: string;
+  points?: string[];
+};
+
+export type CaseStudy = {
+  role: string;
+  sections: CaseStudySection[];
+};
+
 export type Project = {
+  /** Set together with caseStudy: the page lives at /work/<slug>. */
+  slug?: string;
   title: string;
   context: string;
   period: string;
@@ -126,10 +146,14 @@ export type Project = {
   featured?: boolean;
   /** An animated schematic shown with a featured project. */
   visual?: "district-heating";
+  /** A real screenshot or photo of the thing. */
+  media?: Media;
+  caseStudy?: CaseStudy;
 };
 
 export const projects: Project[] = [
   {
+    slug: "district-heating",
     title: "Predictive Maintenance for District Heating",
     context: "Ceto Innovation",
     period: "2025 — 2026",
@@ -143,8 +167,45 @@ export const projects: Project[] = [
     tags: ["Python", "PyTorch", "Time series", "Anomaly detection", "Docker"],
     featured: true,
     visual: "district-heating",
+    media: {
+      src: "/ceto.png",
+      width: 1491,
+      height: 1233,
+      alt: "Heat network monitoring map of a district heating network, each pipe coloured by its condition from excellent to critical",
+      caption: "The monitoring view: every pipe segment in the network, coloured by condition.",
+    },
+    caseStudy: {
+      role: "Partner & Software Engineer at Ceto Innovation, a DTU-based startup · Feb 2025 – Jan 2026",
+      sections: [
+        {
+          heading: "The problem",
+          body: "A district heating network is hundreds of kilometres of buried pipe. The goal was a system that watches the network and flags pipes that are likely to fail before they do, so the utility can act first.",
+        },
+        {
+          heading: "What I built",
+          body: "A machine-learning predictive maintenance system and the time-series pipeline behind it, end to end.",
+          points: [
+            "Ingestion and processing of the network's time-series data.",
+            "Model training, validation, and benchmarking in Python and PyTorch, built around anomaly detection.",
+            "Deployment for production decision support on real infrastructure data.",
+          ],
+        },
+        {
+          heading: "What happened",
+          points: [
+            "Deployed in the field with FORS in Roskilde, across a 324 km network.",
+            "During that deployment it predicted a real pipe failure. Not a benchmark: an actual pipe.",
+          ],
+        },
+        {
+          heading: "My part",
+          body: "Both the hands-on engineering and the practical startup work needed to move the product forward.",
+        },
+      ],
+    },
   },
   {
+    slug: "ar-maintenance",
     title: "AR & Computer Vision for Industrial Maintenance",
     context: "M.Sc. thesis · DTU",
     period: "2026",
@@ -156,6 +217,27 @@ export const projects: Project[] = [
     ],
     tags: ["AR", "OpenCV", "Computer vision", "Edge devices", "Localisation"],
     featured: true,
+    caseStudy: {
+      role: "M.Sc. thesis, Computer Science and Engineering · Technical University of Denmark · 2026",
+      sections: [
+        {
+          heading: "The question",
+          body: "Can a low-power AR headset support on-site industrial maintenance using only its own onboard sensing and computation?",
+        },
+        {
+          heading: "What it has to do",
+          points: [
+            "Localise itself and map the space it is in.",
+            "Align sensor data with spatial models of the site, so the right information shows up in the right place.",
+            "Do all of that under real edge-device constraints: tight power and compute budgets.",
+          ],
+        },
+        {
+          heading: "How",
+          body: "An OpenCV-based computer vision pipeline designed around those power and compute budgets from the start, rather than trimmed down afterwards.",
+        },
+      ],
+    },
   },
   {
     title: "WiFi Sensing Demo",
@@ -206,6 +288,12 @@ export const projects: Project[] = [
       "Live infrastructure: coordination across multiple systems, stakeholders, and an operating airport.",
     ],
     tags: ["Honeywell EBI", "SCADA/BMS", "Commissioning", "BACnet/IP"],
+    media: {
+      src: "/kef2.jpg",
+      width: 620,
+      height: 289,
+      alt: "Aerial view of the terminal at Keflavík International Airport with aircraft at the gates",
+    },
   },
   {
     title: "Autodesk Tandem Digital Twin",

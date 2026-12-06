@@ -18,28 +18,28 @@ export default function Contact() {
       tinted
     >
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:max-w-3xl">
-        <a href={`mailto:${site.email}`} className={linkClass}>
+        <a href={`mailto:${site.email}`} data-reveal className={linkClass}>
           <span className="flex items-center gap-3">
             <Mail size={16} className="text-[var(--accent)]" aria-hidden="true" />
             {site.email}
           </span>
           <ArrowUpRight size={16} className={arrowClass} aria-hidden="true" />
         </a>
-        <a href={`tel:${site.phoneDK.replace(/\s/g, "")}`} className={linkClass}>
+        <a href={`tel:${site.phoneDK.replace(/\s/g, "")}`} data-reveal className={linkClass}>
           <span className="flex items-center gap-3">
             <Phone size={16} className="text-[var(--accent)]" aria-hidden="true" />
             {site.phoneDK} (DK)
           </span>
           <ArrowUpRight size={16} className={arrowClass} aria-hidden="true" />
         </a>
-        <a href={site.linkedin} target="_blank" rel="noreferrer" className={linkClass}>
+        <a href={site.linkedin} target="_blank" rel="noreferrer" data-reveal className={linkClass}>
           <span className="flex items-center gap-3">
             <Linkedin size={16} className="text-[var(--accent)]" aria-hidden="true" />
             linkedin.com/in/solonnoi
           </span>
           <ArrowUpRight size={16} className={arrowClass} aria-hidden="true" />
         </a>
-        <a href={site.github} target="_blank" rel="noreferrer" className={linkClass}>
+        <a href={site.github} target="_blank" rel="noreferrer" data-reveal className={linkClass}>
           <span className="flex items-center gap-3">
             <Github size={16} className="text-[var(--accent)]" aria-hidden="true" />
             github.com/solonnoi

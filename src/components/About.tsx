@@ -1,5 +1,5 @@
 import Section from "./Section";
-import { about } from "@/data/content";
+import { about, education } from "@/data/content";
 
 export default function About() {
   return (
@@ -7,11 +7,29 @@ export default function About() {
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)] lg:gap-16">
         <div className="max-w-[68ch] space-y-5 text-base leading-8 text-[var(--text-secondary)]">
           {about.paragraphs.map((p) => (
-            <p key={p.slice(0, 32)}>{p}</p>
+            <p key={p.slice(0, 32)} data-reveal>{p}</p>
           ))}
+
+          <div data-reveal className="pt-6">
+            <h3 className="font-mono-ui text-xs uppercase tracking-[0.16em] text-[var(--text-muted)]">
+              Education
+            </h3>
+            <ol className="mt-4 divide-y divide-[var(--border-color)] border-y border-[var(--border-color)]">
+              {education.map((item) => (
+                <li key={item.title} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                  <p className="font-mono-ui tabular text-xs leading-6 text-[var(--text-muted)]">{item.period}</p>
+                  <div>
+                    <p className="text-sm font-semibold leading-6 text-[var(--text-primary)]">{item.title}</p>
+                    <p className="text-sm leading-6 text-[var(--text-secondary)]">{item.organization}</p>
+                    <p className="mt-1 text-sm leading-6 text-[var(--text-muted)]">{item.details[0]}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
 
-        <dl className="card-surface h-fit space-y-4">
+        <dl data-reveal className="card-surface h-fit space-y-4 lg:sticky lg:top-24">
           {about.facts.map((fact) => (
             <div
               key={fact.label}

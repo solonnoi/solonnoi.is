@@ -14,6 +14,7 @@ export default function Experience() {
         {experience.map((item) => (
           <li
             key={`${item.period}-${item.title}`}
+            data-reveal
             className="grid gap-x-10 gap-y-3 py-9 md:grid-cols-[13rem_minmax(0,1fr)]"
           >
             <div className="font-mono-ui tabular flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)] md:flex-col md:items-start md:pt-1.5">

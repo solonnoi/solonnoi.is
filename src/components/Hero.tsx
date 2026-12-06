@@ -33,6 +33,71 @@ function useTicker(words: string[], interval = 2600) {
   return words[i];
 }
 
+/**
+ * The opening: a scan line sweeps the portrait, the detection box snaps in
+ * from wide, and the confidence counts up to 0.99. Plays once per load.
+ * Reduced motion: shows the locked state immediately.
+ */
+const SCAN_MS = 900;
+const LOCK_AT = 750;
+const COUNT_MS = 650;
+
+function DetectPortrait() {
+  const [phase, setPhase] = useState<"scan" | "locked">("scan");
+  const [conf, setConf] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPhase("locked");
+      setConf(0.99);
+      return;
+    }
+    let raf = 0;
+    const lock = window.setTimeout(() => {
+      setPhase("locked");
+      const t0 = performance.now();
+      const step = (t: number) => {
+        const k = Math.min(1, (t - t0) / COUNT_MS);
+        // ease-out: fast at first, settles on the final value
+        setConf(0.99 * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }, 140 + LOCK_AT);
+    return () => {
+      window.clearTimeout(lock);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <figure className="detect-frame mt-4" data-phase={phase} style={{ "--scan-ms": `${SCAN_MS}ms` } as CSSProperties}>
+      <span className="corner tl" aria-hidden="true" />
+      <span className="corner tr" aria-hidden="true" />
+      <span className="corner bl" aria-hidden="true" />
+      <span className="corner br" aria-hidden="true" />
+      <span className="detect-label tabular" aria-hidden="true">
+        engineer · {conf.toFixed(2)}
+      </span>
+      <div className="relative overflow-hidden rounded-lg">
+        <img
+          src="/solon.jpg"
+          alt="Portrait of Sólon Nói Sindrason"
+          width={342}
+          height={327}
+          className="aspect-square w-full object-cover"
+          loading="eager"
+        />
+        <span className="detect-scan" aria-hidden="true" />
+      </div>
+      <figcaption className="font-mono-ui mt-3 flex justify-between text-[11px] text-[var(--text-muted)]">
+        <span>solon.jpg</span>
+        <span className="tabular">{phase === "scan" ? "scanning…" : "1 object detected"}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function Hero() {
   const time = useLocalTime();
   const word = useTicker(hero.ticker);
@@ -90,27 +155,7 @@ export default function Hero() {
 
         {/* Portrait framed like an object-detection result */}
         <div style={enter(140, 0)} className="enter mx-auto w-full max-w-xs md:mx-0 md:max-w-none">
-          <figure className="detect-frame mt-4">
-            <span className="corner tl" aria-hidden="true" />
-            <span className="corner tr" aria-hidden="true" />
-            <span className="corner bl" aria-hidden="true" />
-            <span className="corner br" aria-hidden="true" />
-            <span className="detect-label" aria-hidden="true">
-              engineer · 0.99
-            </span>
-            <img
-              src="/solon.jpg"
-              alt="Portrait of Sólon Nói Sindrason"
-              width={342}
-              height={327}
-              className="aspect-square w-full rounded-lg object-cover"
-              loading="eager"
-            />
-            <figcaption className="font-mono-ui mt-3 flex justify-between text-[11px] text-[var(--text-muted)]">
-              <span>solon.jpg</span>
-              <span>1 object detected</span>
-            </figcaption>
-          </figure>
+          <DetectPortrait />
         </div>
       </div>
     </section>

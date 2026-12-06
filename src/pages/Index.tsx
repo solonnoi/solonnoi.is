@@ -4,19 +4,19 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
-import Education from "@/components/Education";
-import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Terminal from "@/components/Terminal";
 import DroneGame from "@/components/DroneGame";
 import SignalGame from "@/components/SignalGame";
-import Play from "@/components/Play";
+import { useHashScroll, useReveal } from "@/hooks/use-reveal";
 
 const Index = () => {
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [gameOpen, setGameOpen] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
+  useReveal();
+  useHashScroll();
 
   // Easter egg: press ` (backtick) anywhere to toggle the hidden terminal.
   useEffect(() => {
@@ -52,13 +52,10 @@ const Index = () => {
         <About />
         <Experience />
         <Projects />
-        <Education />
-        <Skills />
-        <Play onStart={() => setQuizOpen(true)} />
         <Contact />
       </main>
 
-      <Footer onOpenTerminal={() => setTerminalOpen(true)} />
+      <Footer onOpenTerminal={() => setTerminalOpen(true)} onOpenQuiz={() => setQuizOpen(true)} />
 
       <Terminal
         open={terminalOpen}

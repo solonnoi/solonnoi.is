@@ -9,7 +9,7 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-color)] bg-[color:var(--page-bg)]/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <a href="#top" className="group flex items-baseline gap-2" aria-label="Back to top">
+        <a href="/#top" className="group flex items-baseline gap-2" aria-label="Home">
           <span className="font-mono-ui text-sm font-medium text-[var(--accent)]">
             ~/{site.domain}
           </span>

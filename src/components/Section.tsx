@@ -21,7 +21,7 @@ export default function Section({ id, title, copy, tinted, children }: SectionPr
       }
     >
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-        <div className="max-w-3xl space-y-4">
+        <div data-reveal className="max-w-3xl space-y-4">
           <h2 id={`${id}-title`} className="section-title text-balance">
             {title}
           </h2>

@@ -1,6 +1,46 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import Section from "./Section";
 import HeatNetwork from "./HeatNetwork";
-import { projects, type Project } from "@/data/content";
+import { projects, type Media, type Project } from "@/data/content";
+
+export function ProjectMedia({ media, className = "" }: { media: Media; className?: string }) {
+  return (
+    <figure data-reveal="clip" className={className}>
+      <div className="media-frame overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--surface-soft)]">
+        <img
+          src={media.src}
+          alt={media.alt}
+          width={media.width}
+          height={media.height}
+          loading="lazy"
+          className="h-auto w-full object-cover"
+        />
+      </div>
+      {media.caption && (
+        <figcaption className="font-mono-ui mt-2.5 text-[11px] text-[var(--text-muted)]">
+          {media.caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+function CaseStudyLink({ slug }: { slug: string }) {
+  return (
+    <Link
+      to={`/work/${slug}`}
+      className="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)]"
+    >
+      Read the case study
+      <ArrowRight
+        size={16}
+        aria-hidden="true"
+        className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-1"
+      />
+    </Link>
+  );
+}
 
 function Tags({ tags }: { tags: string[] }) {
   return (
@@ -27,7 +67,7 @@ function Highlights({ items }: { items: string[] }) {
 /** Featured work: a wide panel, story on the left, evidence on the right. */
 function FeaturedProject({ project }: { project: Project }) {
   return (
-    <article className="card-surface grid gap-8 p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:p-10">
+    <article data-reveal className="card-surface grid gap-8 p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:p-10">
       {project.visual === "district-heating" && (
         <div className="md:col-span-2">
           <HeatNetwork />
@@ -40,6 +80,11 @@ function FeaturedProject({ project }: { project: Project }) {
         </h3>
         <p className="mt-2 text-sm font-medium text-[var(--accent)]">{project.context}</p>
         <p className="mt-5 text-base leading-7 text-[var(--text-secondary)]">{project.summary}</p>
+        {project.slug && project.caseStudy && (
+          <div className="mt-6">
+            <CaseStudyLink slug={project.slug} />
+          </div>
+        )}
       </div>
       <div className="flex flex-col gap-6 md:border-l md:border-[var(--border-color)] md:pl-8">
         <Highlights items={project.highlights} />
@@ -54,7 +99,8 @@ function FeaturedProject({ project }: { project: Project }) {
 /** Everything else: an index of entries, ruled rather than boxed. */
 function ProjectEntry({ project }: { project: Project }) {
   return (
-    <article className="flex flex-col border-t border-[var(--border-strong)] pt-6">
+    <article data-reveal="rule" className="flex flex-col pt-6">
+      {project.media && <ProjectMedia media={project.media} className="mb-6" />}
       <p className="font-mono-ui tabular text-xs text-[var(--text-muted)]">{project.period}</p>
       <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
         {project.title}
