@@ -22,18 +22,18 @@ function DroneSvg() {
   return (
     <svg width={DRONE_SIZE} height={DRONE_SIZE} viewBox="0 0 56 56" aria-hidden="true">
       {/* arms */}
-      <line x1="14" y1="14" x2="24" y2="24" stroke="#6fd3b8" strokeWidth="3" />
-      <line x1="42" y1="14" x2="32" y2="24" stroke="#6fd3b8" strokeWidth="3" />
-      <line x1="14" y1="42" x2="24" y2="32" stroke="#6fd3b8" strokeWidth="3" />
-      <line x1="42" y1="42" x2="32" y2="32" stroke="#6fd3b8" strokeWidth="3" />
+      <line x1="14" y1="14" x2="24" y2="24" stroke="#7da3ff" strokeWidth="3" />
+      <line x1="42" y1="14" x2="32" y2="24" stroke="#7da3ff" strokeWidth="3" />
+      <line x1="14" y1="42" x2="24" y2="32" stroke="#7da3ff" strokeWidth="3" />
+      <line x1="42" y1="42" x2="32" y2="32" stroke="#7da3ff" strokeWidth="3" />
       {/* rotors */}
-      <circle cx="14" cy="14" r="8" fill="none" stroke="#6fd3b8" strokeWidth="2" opacity="0.85" />
-      <circle cx="42" cy="14" r="8" fill="none" stroke="#6fd3b8" strokeWidth="2" opacity="0.85" />
-      <circle cx="14" cy="42" r="8" fill="none" stroke="#6fd3b8" strokeWidth="2" opacity="0.85" />
-      <circle cx="42" cy="42" r="8" fill="none" stroke="#6fd3b8" strokeWidth="2" opacity="0.85" />
+      <circle cx="14" cy="14" r="8" fill="none" stroke="#7da3ff" strokeWidth="2" opacity="0.85" />
+      <circle cx="42" cy="14" r="8" fill="none" stroke="#7da3ff" strokeWidth="2" opacity="0.85" />
+      <circle cx="14" cy="42" r="8" fill="none" stroke="#7da3ff" strokeWidth="2" opacity="0.85" />
+      <circle cx="42" cy="42" r="8" fill="none" stroke="#7da3ff" strokeWidth="2" opacity="0.85" />
       {/* body */}
-      <rect x="23" y="23" width="10" height="10" rx="3" fill="#6fd3b8" />
-      <circle cx="28" cy="28" r="2" fill="#0b1214" />
+      <rect x="23" y="23" width="10" height="10" rx="3" fill="#7da3ff" />
+      <circle cx="28" cy="28" r="2" fill="#0a0e15" />
     </svg>
   );
 }
@@ -209,7 +209,7 @@ export default function DroneGame({ open, onClose }: DroneGameProps) {
       aria-modal="true"
       aria-label="Drone detection mini-game. Move the crosshair with arrow keys or your mouse, press Enter or click to detect the drone. Escape exits."
       tabIndex={-1}
-      className="fixed inset-0 z-[60] cursor-crosshair touch-none select-none overflow-hidden bg-[#0b1214] text-[#cfe6dd] outline-none"
+      className="fixed inset-0 z-[60] cursor-crosshair touch-none select-none overflow-hidden bg-[#0a0e15] text-[#d6deeb] outline-none"
       style={{ fontFamily: '"IBM Plex Mono", ui-monospace, monospace' }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -221,14 +221,14 @@ export default function DroneGame({ open, onClose }: DroneGameProps) {
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
-            "linear-gradient(#6fd3b8 1px, transparent 1px), linear-gradient(90deg, #6fd3b8 1px, transparent 1px)",
+            "linear-gradient(#7da3ff 1px, transparent 1px), linear-gradient(90deg, #7da3ff 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }}
       />
 
       {/* HUD */}
       <div className="pointer-events-none absolute left-4 top-4 space-y-1 text-xs sm:text-sm">
-        <p className="text-[#6fd3b8]">DETECT-DRONE v1.0 — live feed</p>
+        <p className="text-[#7da3ff]">DETECT-DRONE v1.0 — live feed</p>
         <p>
           detections: {score}/{TARGET_DETECTIONS} · misses: {misses}
           {lastConf && ` · last conf: ${lastConf}`}
@@ -243,7 +243,7 @@ export default function DroneGame({ open, onClose }: DroneGameProps) {
           onClose();
         }}
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute right-4 top-4 z-10 rounded border border-[#6fd3b8]/40 px-3 py-1.5 text-xs text-[#6fd3b8] transition-colors hover:bg-[#6fd3b8]/10"
+        className="absolute right-4 top-4 z-10 rounded border border-[#7da3ff]/40 px-3 py-1.5 text-xs text-[#7da3ff] transition-colors hover:bg-[#7da3ff]/10"
       >
         [ESC] exit
       </button>
@@ -263,11 +263,11 @@ export default function DroneGame({ open, onClose }: DroneGameProps) {
           {/* Crosshair */}
           <div ref={crosshairRef} className="pointer-events-none absolute left-0 top-0 will-change-transform" aria-hidden="true">
             <svg width="36" height="36" viewBox="0 0 36 36">
-              <circle cx="18" cy="18" r="14" fill="none" stroke="#cfe6dd" strokeWidth="1" opacity="0.7" />
-              <line x1="18" y1="0" x2="18" y2="10" stroke="#cfe6dd" strokeWidth="1" opacity="0.7" />
-              <line x1="18" y1="26" x2="18" y2="36" stroke="#cfe6dd" strokeWidth="1" opacity="0.7" />
-              <line x1="0" y1="18" x2="10" y2="18" stroke="#cfe6dd" strokeWidth="1" opacity="0.7" />
-              <line x1="26" y1="18" x2="36" y2="18" stroke="#cfe6dd" strokeWidth="1" opacity="0.7" />
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#d6deeb" strokeWidth="1" opacity="0.7" />
+              <line x1="18" y1="0" x2="18" y2="10" stroke="#d6deeb" strokeWidth="1" opacity="0.7" />
+              <line x1="18" y1="26" x2="18" y2="36" stroke="#d6deeb" strokeWidth="1" opacity="0.7" />
+              <line x1="0" y1="18" x2="10" y2="18" stroke="#d6deeb" strokeWidth="1" opacity="0.7" />
+              <line x1="26" y1="18" x2="36" y2="18" stroke="#d6deeb" strokeWidth="1" opacity="0.7" />
             </svg>
           </div>
 
@@ -276,10 +276,10 @@ export default function DroneGame({ open, onClose }: DroneGameProps) {
             <div
               key={box.id}
               aria-hidden="true"
-              className="pointer-events-none absolute border-2 border-[#6fd3b8]"
+              className="pointer-events-none absolute border-2 border-[#7da3ff]"
               style={{ left: box.x - 44, top: box.y - 44, width: 88, height: 88 }}
             >
-              <span className="absolute -top-6 left-0 bg-[#6fd3b8] px-1.5 py-0.5 text-[11px] text-[#0b1214]">
+              <span className="absolute -top-6 left-0 bg-[#7da3ff] px-1.5 py-0.5 text-[11px] text-[#0a0e15]">
                 drone · {box.conf}
               </span>
             </div>
@@ -290,8 +290,8 @@ export default function DroneGame({ open, onClose }: DroneGameProps) {
       {/* End screen */}
       {done && (
         <div className="absolute inset-0 flex items-center justify-center p-6">
-          <div className="max-w-md space-y-4 border border-[#6fd3b8]/40 bg-[#0b1214]/95 p-6 text-sm">
-            <p className="text-[#6fd3b8]">airspace clear — all drones catalogued</p>
+          <div className="max-w-md space-y-4 border border-[#7da3ff]/40 bg-[#0a0e15]/95 p-6 text-sm">
+            <p className="text-[#7da3ff]">airspace clear — all drones catalogued</p>
             <p>
               detections: {score}/{TARGET_DETECTIONS}
               <br />
@@ -308,7 +308,7 @@ export default function DroneGame({ open, onClose }: DroneGameProps) {
                   e.stopPropagation();
                   reset();
                 }}
-                className="border border-[#6fd3b8] px-3 py-1.5 text-[#6fd3b8] transition-colors hover:bg-[#6fd3b8]/10"
+                className="border border-[#7da3ff] px-3 py-1.5 text-[#7da3ff] transition-colors hover:bg-[#7da3ff]/10"
               >
                 run again
               </button>
@@ -319,7 +319,7 @@ export default function DroneGame({ open, onClose }: DroneGameProps) {
                   e.stopPropagation();
                   onClose();
                 }}
-                className="border border-[#cfe6dd]/40 px-3 py-1.5 transition-colors hover:bg-white/5"
+                className="border border-[#d6deeb]/40 px-3 py-1.5 transition-colors hover:bg-white/5"
               >
                 exit
               </button>

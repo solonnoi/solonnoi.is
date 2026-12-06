@@ -6,46 +6,47 @@
 
 @layer base {
   :root {
-    --background: 32 29% 95%;
-    --foreground: 204 22% 12%;
+    --background: 220 18% 97%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 204 22% 12%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 204 22% 12%;
-    --primary: 186 56% 30%;
-    --primary-foreground: 44 33% 96%;
-    --secondary: 40 20% 89%;
-    --secondary-foreground: 204 22% 12%;
-    --muted: 36 18% 91%;
-    --muted-foreground: 206 12% 40%;
-    --accent: 186 56% 30%;
-    --accent-foreground: 44 33% 96%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 228 69% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 19% 91%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 19% 93%;
+    --muted-foreground: 218 12% 41%;
+    --accent: 228 69% 46%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 38 17% 80%;
-    --input: 38 17% 80%;
-    --ring: 186 56% 30%;
+    --border: 220 19% 87%;
+    --input: 220 19% 87%;
+    --ring: 228 69% 46%;
     --radius: 1rem;
 
-    /* Site palette — "field notebook meets control room" */
-    --page-bg: #f3efe7;
-    --surface: rgba(255, 252, 247, 0.8);
-    --surface-strong: #fcfaf5;
-    --surface-soft: rgba(255, 250, 240, 0.62);
-    --text-primary: #14201f;
-    --text-secondary: #32423f;
-    --text-muted: #5b6862;
-    --accent: #0d6a68;
-    --accent-soft: rgba(13, 106, 104, 0.1);
-    --accent-foreground: #f8f4ec;
-    --amber: #8a5a14;
-    --ok: #1e7d43;
-    --border-color: rgba(23, 40, 38, 0.13);
-    --border-strong: rgba(23, 40, 38, 0.24);
-    --grid-line: rgba(23, 40, 38, 0.045);
-    --terminal-bg: #101a1c;
-    --terminal-fg: #cfe6dd;
-    --terminal-accent: #6fd3b8;
+    /* Site palette — cool slate neutrals, one cobalt accent */
+    --page-bg: #f5f6f8;
+    --surface: rgba(255, 255, 255, 0.8);
+    --surface-strong: #ffffff;
+    --surface-soft: rgba(255, 255, 255, 0.62);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #5b6474;
+    --accent: #2546c8;
+    --accent-soft: rgba(37, 70, 200, 0.08);
+    --accent-foreground: #ffffff;
+    --glow-2: rgba(99, 102, 241, 0.06);
+    --amber: #9a5b0b;
+    --ok: #15803d;
+    --border-color: rgba(15, 23, 42, 0.1);
+    --border-strong: rgba(15, 23, 42, 0.2);
+    --grid-line: rgba(15, 23, 42, 0.04);
+    --terminal-bg: #0a0e15;
+    --terminal-fg: #d6deeb;
+    --terminal-accent: #7da3ff;
 
     /* Motion (Emil Kowalski's curves) */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -55,44 +56,45 @@
   }
 
   .dark {
-    --background: 195 24% 7%;
-    --foreground: 44 33% 96%;
-    --card: 196 20% 11%;
-    --card-foreground: 44 33% 96%;
-    --popover: 196 20% 11%;
-    --popover-foreground: 44 33% 96%;
-    --primary: 168 45% 60%;
-    --primary-foreground: 200 24% 10%;
-    --secondary: 198 16% 14%;
-    --secondary-foreground: 44 33% 96%;
-    --muted: 198 16% 14%;
-    --muted-foreground: 200 10% 68%;
-    --accent: 168 45% 60%;
-    --accent-foreground: 200 24% 10%;
+    --background: 223 24% 6%;
+    --foreground: 218 31% 95%;
+    --card: 222 21% 9%;
+    --card-foreground: 218 31% 95%;
+    --popover: 222 21% 9%;
+    --popover-foreground: 218 31% 95%;
+    --primary: 227 100% 77%;
+    --primary-foreground: 223 24% 6%;
+    --secondary: 222 19% 14%;
+    --secondary-foreground: 218 31% 95%;
+    --muted: 222 19% 14%;
+    --muted-foreground: 220 12% 60%;
+    --accent: 227 100% 77%;
+    --accent-foreground: 223 24% 6%;
     --destructive: 0 62% 42%;
-    --destructive-foreground: 44 33% 96%;
-    --border: 200 12% 22%;
-    --input: 200 12% 22%;
-    --ring: 168 45% 60%;
+    --destructive-foreground: 218 31% 95%;
+    --border: 220 16% 18%;
+    --input: 220 16% 18%;
+    --ring: 227 100% 77%;
 
-    --page-bg: #0e1518;
-    --surface: rgba(21, 30, 33, 0.82);
-    --surface-strong: #172225;
-    --surface-soft: rgba(23, 33, 37, 0.66);
-    --text-primary: #f1efe6;
-    --text-secondary: #c8d6d0;
-    --text-muted: #8a9993;
-    --accent: #63c6ad;
-    --accent-soft: rgba(99, 198, 173, 0.12);
-    --accent-foreground: #0e1518;
-    --amber: #d9a45b;
-    --ok: #57c07f;
-    --border-color: rgba(220, 233, 228, 0.1);
-    --border-strong: rgba(220, 233, 228, 0.18);
-    --grid-line: rgba(220, 233, 228, 0.04);
-    --terminal-bg: #0b1214;
-    --terminal-fg: #cfe6dd;
-    --terminal-accent: #6fd3b8;
+    --page-bg: #0b0d12;
+    --surface: rgba(19, 22, 29, 0.82);
+    --surface-strong: #13161d;
+    --surface-soft: rgba(22, 26, 34, 0.66);
+    --text-primary: #eef1f6;
+    --text-secondary: #c3cad6;
+    --text-muted: #8e96a6;
+    --accent: #8aa4ff;
+    --accent-soft: rgba(138, 164, 255, 0.1);
+    --accent-foreground: #0b0d12;
+    --glow-2: rgba(129, 140, 248, 0.05);
+    --amber: #e0a95c;
+    --ok: #4fbf7a;
+    --border-color: rgba(226, 232, 240, 0.09);
+    --border-strong: rgba(226, 232, 240, 0.17);
+    --grid-line: rgba(226, 232, 240, 0.035);
+    --terminal-bg: #080b10;
+    --terminal-fg: #d6deeb;
+    --terminal-accent: #7da3ff;
     --fault: #ef8a6c;
   }
 
@@ -122,7 +124,7 @@
     @apply antialiased;
     background:
       radial-gradient(circle at 12% 0%, var(--accent-soft), transparent 30%),
-      radial-gradient(circle at 88% 4%, rgba(186, 140, 67, 0.07), transparent 26%),
+      radial-gradient(circle at 88% 4%, var(--glow-2), transparent 26%),
       var(--page-bg);
     color: var(--text-primary);
     font-family: "IBM Plex Sans", system-ui, sans-serif;
@@ -332,7 +334,7 @@
     background: var(--terminal-bg);
     color: var(--terminal-fg);
     font-family: "IBM Plex Mono", ui-monospace, monospace;
-    border: 1px solid rgba(111, 211, 184, 0.25);
+    border: 1px solid color-mix(in srgb, var(--terminal-accent) 25%, transparent);
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
   }
 

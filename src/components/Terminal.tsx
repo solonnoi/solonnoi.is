@@ -163,7 +163,7 @@ export default function Terminal({ open, onClose, onLaunchGame, onLaunchQuiz }: 
         className="terminal-panel flex h-[60vh] w-full max-w-2xl flex-col rounded-xl text-sm"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[rgba(111,211,184,0.2)] px-4 py-2.5">
+        <div className="flex items-center justify-between border-b border-[rgba(125,163,255,0.2)] px-4 py-2.5">
           <p className="text-xs opacity-80">guest@{site.domain} — bash</p>
           <button
             type="button"
@@ -196,7 +196,7 @@ export default function Terminal({ open, onClose, onLaunchGame, onLaunchQuiz }: 
           ))}
         </div>
 
-        <div className="flex items-center gap-2 border-t border-[rgba(111,211,184,0.2)] px-4 py-3">
+        <div className="flex items-center gap-2 border-t border-[rgba(125,163,255,0.2)] px-4 py-3">
           <label htmlFor="terminal-input" className="text-[var(--terminal-accent)]">
             $
           </label>
