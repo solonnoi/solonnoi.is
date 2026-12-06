@@ -41,13 +41,8 @@ export default function Hero() {
     <section className="border-b border-[var(--border-color)]">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-[minmax(0,1.55fr)_minmax(260px,0.85fr)] md:py-24 lg:px-8">
         <div className="space-y-8">
-          {/* System-status line */}
+          {/* Location / availability line */}
           <p style={enter(0, 0)} className="enter font-mono-ui tabular flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-muted)]">
-            <span className="inline-flex items-center gap-2">
-              <span className="status-dot" aria-hidden="true" />
-              <span>systems nominal</span>
-            </span>
-            <span aria-hidden="true">·</span>
             <span>{site.location}</span>
             {time && (
               <>
