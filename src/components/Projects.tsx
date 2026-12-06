@@ -1,4 +1,5 @@
 import Section from "./Section";
+import HeatNetwork from "./HeatNetwork";
 import { projects, type Project } from "@/data/content";
 
 function Tags({ tags }: { tags: string[] }) {
@@ -26,7 +27,12 @@ function Highlights({ items }: { items: string[] }) {
 /** Featured work: a wide panel, story on the left, evidence on the right. */
 function FeaturedProject({ project }: { project: Project }) {
   return (
-    <article className="card-surface grid gap-8 p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:p-10">
+    <article className="card-surface grid gap-8 p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:p-10">
+      {project.visual === "district-heating" && (
+        <div className="md:col-span-2">
+          <HeatNetwork />
+        </div>
+      )}
       <div>
         <p className="font-mono-ui tabular text-xs text-[var(--text-muted)]">{project.period}</p>
         <h3 className="mt-3 text-balance text-2xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl">
