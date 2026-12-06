@@ -1,38 +1,31 @@
 import { ReactNode } from "react";
-import { useReveal } from "@/hooks/useReveal";
 
 type SectionProps = {
   id: string;
-  index: string; // e.g. "01"
-  kicker: string;
   title: string;
   copy?: string;
   tinted?: boolean;
   children: ReactNode;
 };
 
-/** Shared section shell: numbered mono kicker, title, optional intro copy. */
-export default function Section({ id, index, kicker, title, copy, tinted, children }: SectionProps) {
-  const ref = useReveal<HTMLElement>();
-
+/** Shared section shell: the heading carries the section, intro copy is optional. */
+export default function Section({ id, title, copy, tinted, children }: SectionProps) {
   return (
     <section
       id={id}
-      ref={ref}
+      aria-labelledby={`${id}-title`}
       className={
         tinted
-          ? "border-y border-[var(--border-color)] bg-[var(--surface-soft)]/70 scroll-mt-20"
+          ? "scroll-mt-20 border-y border-[var(--border-color)] bg-[var(--surface-soft)]"
           : "scroll-mt-20"
       }
     >
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
-        <div className="reveal max-w-3xl space-y-4">
-          <p className="section-kicker">
-            <span aria-hidden="true">{index} / </span>
-            {kicker}
-          </p>
-          <h2 className="section-title text-balance">{title}</h2>
-          {copy && <p className="section-copy">{copy}</p>}
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+        <div className="max-w-3xl space-y-4">
+          <h2 id={`${id}-title`} className="section-title text-balance">
+            {title}
+          </h2>
+          {copy && <p className="section-copy max-w-[65ch]">{copy}</p>}
         </div>
         {children}
       </div>

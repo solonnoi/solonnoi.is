@@ -23,7 +23,7 @@ export default function Nav() {
             {navigation.map((item) => (
               <li key={item.href}>
                 <a
-                  className="rounded px-1 py-0.5 transition-colors hover:text-[var(--accent)]"
+                  className="rounded px-1 py-2 transition-colors duration-200 hover:text-[var(--accent)]"
                   href={item.href}
                 >
                   {item.label}
@@ -38,14 +38,14 @@ export default function Nav() {
           <a
             href={site.cvPath}
             download
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-strong)] px-3.5 py-2 text-sm font-medium text-[var(--text-primary)] transition-transform duration-200 hover:-translate-y-0.5"
+            className="pressable inline-flex h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-strong)] px-4 text-sm font-medium text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--text-muted)]"
           >
             <Download size={15} aria-hidden="true" />
             CV
           </a>
           <button
             type="button"
-            className="rounded-full border border-[var(--border-color)] p-2 text-[var(--text-primary)] md:hidden"
+            className="pressable inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-color)] text-[var(--text-primary)] md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -64,7 +64,7 @@ export default function Nav() {
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-strong)] hover:text-[var(--text-primary)]"
+                  className="block rounded-lg px-3 py-3 text-base text-[var(--text-secondary)] hover:bg-[var(--surface-strong)] hover:text-[var(--text-primary)]"
                 >
                   {item.label}
                 </a>

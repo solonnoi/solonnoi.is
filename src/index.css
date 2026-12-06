@@ -34,11 +34,11 @@
     --surface-soft: rgba(255, 250, 240, 0.62);
     --text-primary: #14201f;
     --text-secondary: #32423f;
-    --text-muted: #68766f;
+    --text-muted: #5b6862;
     --accent: #0d6a68;
     --accent-soft: rgba(13, 106, 104, 0.1);
     --accent-foreground: #f8f4ec;
-    --amber: #a06a1c;
+    --amber: #8a5a14;
     --ok: #1e7d43;
     --border-color: rgba(23, 40, 38, 0.13);
     --border-strong: rgba(23, 40, 38, 0.24);
@@ -46,6 +46,12 @@
     --terminal-bg: #101a1c;
     --terminal-fg: #cfe6dd;
     --terminal-accent: #6fd3b8;
+
+    /* Motion (Emil Kowalski's curves) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+    --fault: #b23a26;
   }
 
   .dark {
@@ -87,6 +93,7 @@
     --terminal-bg: #0b1214;
     --terminal-fg: #cfe6dd;
     --terminal-accent: #6fd3b8;
+    --fault: #ef8a6c;
   }
 
   * {
@@ -100,6 +107,15 @@
 
   html {
     @apply scroll-smooth;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  body {
+    caret-color: var(--accent);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
   }
 
   body {
@@ -137,16 +153,20 @@
     border-radius: 4px;
   }
 
+  /* Reduced motion: keep fades, drop movement and loops. */
   @media (prefers-reduced-motion: reduce) {
-    * {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
+    html {
+      scroll-behavior: auto;
     }
-    .reveal {
-      opacity: 1 !important;
-      transform: none !important;
+    *,
+    *::before,
+    *::after {
+      animation-iteration-count: 1 !important;
+      transition-property: opacity, color, background-color, border-color !important;
+    }
+    .enter {
+      animation-name: enter-fade !important;
+      animation-delay: 0ms !important;
     }
   }
 }
@@ -158,22 +178,13 @@
 
   .card-surface {
     @apply rounded-2xl border p-6;
-    background: var(--surface);
+    background: var(--surface-strong);
     border-color: var(--border-color);
-    backdrop-filter: blur(10px);
-    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   }
 
-  .card-hover:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-3px);
-    box-shadow: 0 18px 44px rgba(15, 30, 28, 0.1);
-  }
-
-  .section-kicker {
-    @apply text-xs font-medium uppercase tracking-[0.3em];
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    color: var(--accent);
+  /* Dates, times, versions: measurements line up */
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 
   .section-title {
@@ -191,12 +202,6 @@
     background: var(--surface-strong);
     border: 1px solid var(--border-color);
     color: var(--text-secondary);
-    transition: border-color 0.2s ease, color 0.2s ease;
-  }
-
-  .skill-pill:hover {
-    border-color: var(--accent);
-    color: var(--text-primary);
   }
 
   .tech-tag {
@@ -210,36 +215,64 @@
     @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold;
     background: var(--accent);
     color: var(--accent-foreground);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 35%, transparent);
+    transition: transform 160ms var(--ease-out), box-shadow 200ms var(--ease-out);
   }
 
   .btn-secondary {
     @apply inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-medium;
     border-color: var(--border-strong);
     color: var(--text-primary);
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition: background-color 200ms ease, transform 160ms var(--ease-out);
   }
 
-  .btn-secondary:hover {
-    background: var(--surface-strong);
-    transform: translateY(-2px);
+  /* Anything you can press gives way under the pointer. */
+  .pressable {
+    transition: transform 160ms var(--ease-out), background-color 200ms ease,
+      border-color 200ms ease, color 200ms ease;
   }
 
-  /* Scroll reveal */
-  .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+  .btn-primary:active,
+  .btn-secondary:active,
+  .pressable:active {
+    transform: scale(0.97);
   }
 
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
+  /* Hover only where a real pointer can hover (no sticky states on touch). */
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-strong);
+      transform: translateY(-1px);
+    }
+    .btn-primary:hover:active,
+    .btn-secondary:hover:active {
+      transform: scale(0.97);
+    }
+  }
+
+  /* Hero entrance: the one authored moment. Plays once on load, from CSS,
+     so content is never stuck hidden if JS is slow. Per-element delay and
+     travel are set inline (--d, --y) so the group reads as a wave. */
+  .enter {
+    animation: enter-rise 640ms var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @keyframes enter-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--y, 10px));
+      filter: blur(2px);
+    }
+  }
+
+  @keyframes enter-fade {
+    from {
+      opacity: 0;
+    }
   }
 
   /* Blinking cursor for terminal-ish elements */
@@ -306,7 +339,190 @@
   .terminal-panel a {
     color: var(--terminal-accent);
     text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
+}
+
+/* District heating schematic (HeatNetwork.tsx) */
+@layer components {
+  .heat-network {
+    --hn-pipe: var(--border-strong);
+    --hn-flow: var(--accent);
+    --hn-fault: var(--accent);
+  }
+  .heat-network[data-fault="warn"] { --hn-fault: var(--amber); }
+  .heat-network[data-fault="failed"] { --hn-fault: var(--fault); }
+
+  .hn-plant { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .hn-label { font: 500 12px "IBM Plex Mono", ui-monospace, monospace; fill: var(--accent); }
+  .hn-building { fill: var(--surface-strong); stroke: var(--border-strong); stroke-width: 1.5; }
+
+  .hn-pipe {
+    fill: none;
+    stroke: var(--hn-pipe);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .hn-fault-pipe {
+    stroke: color-mix(in srgb, var(--hn-fault) 45%, var(--hn-pipe));
+    transition: stroke 400ms ease;
+  }
+
+  /* Constant motion is the one place linear easing belongs. */
+  .hn-flow {
+    fill: none;
+    stroke: var(--hn-flow);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 3 13;
+    animation: hn-flow 1.1s linear infinite;
+    animation-play-state: paused;
+  }
+  .heat-network[data-running="true"] .hn-flow { animation-play-state: running; }
+  .hn-fault-flow { stroke: var(--hn-fault); transition: stroke 400ms ease, opacity 300ms ease; }
+  .heat-network[data-fault="failed"] .hn-fault-flow { opacity: 0; }
+
+  @keyframes hn-flow {
+    to { stroke-dashoffset: -32; }
+  }
+
+  .hn-sensor { fill: var(--surface-strong); stroke: var(--accent); stroke-width: 2; }
+  .hn-fault-sensor { stroke: var(--hn-fault); fill: var(--hn-fault); transition: fill 400ms ease, stroke 400ms ease; }
+  .heat-network[data-fault="ok"] .hn-fault-sensor { fill: var(--surface-strong); }
+
+  .hn-ring {
+    fill: none;
+    stroke: var(--hn-fault);
+    stroke-width: 1.5;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .heat-network[data-fault="warn"] .hn-ring { animation: hn-ring 1.6s var(--ease-out) infinite; }
+
+  @keyframes hn-ring {
+    from { opacity: 0.9; transform: scale(0.4); }
+    to { opacity: 0; transform: scale(1.5); }
+  }
+
+  .hn-break path { stroke: var(--fault); stroke-width: 3; stroke-linecap: round; fill: none; }
+  .hn-break {
+    opacity: 0;
+    transform-box: fill-box;
+    transition: opacity 250ms var(--ease-out);
+  }
+  .heat-network[data-fault="failed"] .hn-break { opacity: 1; }
+
+  .hn-tag {
+    position: absolute;
+    right: 10px;
+    bottom: 16px;
+    white-space: nowrap;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 11px;
+    background: var(--hn-fault);
+    color: var(--page-bg);
+    opacity: 0;
+    transform: translateY(4px);
+    filter: blur(2px);
+    transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), filter 220ms var(--ease-out);
+  }
+  .hn-tag.is-shown {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: hn-tag-in 240ms var(--ease-out);
+  }
+  @keyframes hn-tag-in {
+    from { opacity: 0; transform: translateY(4px); filter: blur(2px); }
+  }
+
+  .hn-progress { background: var(--accent); }
+  .hn-progress.is-running {
+    transform-origin: left;
+    animation: hn-progress linear both;
+  }
+  @keyframes hn-progress {
+    from { transform: scaleX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hn-flow { animation: none; stroke-dasharray: none; opacity: 0.55; }
+    .heat-network[data-fault="warn"] .hn-ring { animation: none; opacity: 0.8; transform: scale(1); }
+    .hn-progress.is-running { animation: none; }
+  }
+}
+
+/* Signal or Noise (SignalGame.tsx, Play.tsx) */
+@layer components {
+  .btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .signal-backdrop {
+    animation: enter-fade 200ms var(--ease-out);
+  }
+  .signal-panel {
+    animation: signal-in 260ms var(--ease-out);
+  }
+  @keyframes signal-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.99); }
+  }
+  .signal-step {
+    animation: signal-step 220ms var(--ease-out);
+  }
+  @keyframes signal-step {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+
+  .signal-pip {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--border-color);
+    transition: background-color 300ms ease;
+  }
+  .signal-pip[data-state="now"] { background: var(--text-muted); }
+  .signal-pip[data-state="miss"] { background: var(--border-strong); }
+  .signal-pip[data-state="t0"] { background: color-mix(in srgb, var(--accent) 25%, var(--border-color)); }
+  .signal-pip[data-state="t1"] { background: color-mix(in srgb, var(--accent) 45%, var(--border-color)); }
+  .signal-pip[data-state="t2"] { background: color-mix(in srgb, var(--accent) 70%, var(--border-color)); }
+  .signal-pip[data-state="t3"] { background: var(--accent); }
+  .signal-pip[data-state="t4"] { background: var(--amber); }
+
+  .signal-timer {
+    background: var(--accent);
+    transform-origin: left;
+    animation: signal-timer linear both;
+    transition: background-color 300ms ease;
+  }
+  .signal-timer[data-low="true"] { background: var(--fault); }
+  @keyframes signal-timer {
+    to { transform: scaleX(0); }
+  }
+
+  .signal-chip {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    background: var(--surface-strong);
+  }
+  .signal-chip[data-tier="1"] { color: var(--text-primary); }
+  .signal-chip[data-tier="2"] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .signal-chip[data-tier="3"] { color: var(--accent-foreground); background: var(--accent); border-color: var(--accent); }
+  .signal-chip[data-tier="4"] { color: var(--page-bg); background: var(--amber); border-color: var(--amber); }
+  .signal-chip[data-tier="miss"] { color: var(--text-muted); border-style: dashed; }
 }
 
 @layer utilities {

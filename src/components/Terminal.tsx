@@ -8,6 +8,7 @@ type TerminalProps = {
   open: boolean;
   onClose: () => void;
   onLaunchGame: () => void;
+  onLaunchQuiz: () => void;
 };
 
 const WELCOME: Line[] = [
@@ -15,7 +16,7 @@ const WELCOME: Line[] = [
   { kind: "out", text: `Type 'help' to list commands.` },
 ];
 
-function runCommand(raw: string, onLaunchGame: () => void): Line[] | "clear" | "exit" {
+function runCommand(raw: string, onLaunchGame: () => void, onLaunchQuiz: () => void): Line[] | "clear" | "exit" {
   const cmd = raw.trim().toLowerCase();
 
   switch (cmd) {
@@ -29,6 +30,7 @@ function runCommand(raw: string, onLaunchGame: () => void): Line[] | "clear" | "
         { kind: "out", text: "  skills            list skill groups" },
         { kind: "out", text: "  contact           how to reach me" },
         { kind: "out", text: "  cv                open the CV (pdf)" },
+        { kind: "out", text: "  quiz              how well do you know me?" },
         { kind: "out", text: "  clear             clear the screen" },
         { kind: "out", text: "  exit              close the terminal" },
         { kind: "out", text: "  sudo detect-drone ???" },
@@ -75,10 +77,14 @@ function runCommand(raw: string, onLaunchGame: () => void): Line[] | "clear" | "
         { kind: "out", text: "starting camera feed … ok" },
         { kind: "out", text: "UNIDENTIFIED DRONE IN AIRSPACE — good luck." },
       ];
+    case "quiz":
+    case "signal":
+      onLaunchQuiz();
+      return [{ kind: "out", text: "tuning in … seven questions, thirty seconds each." }];
     case "sudo":
       return [{ kind: "err", text: "usage: sudo <command> — e.g. sudo detect-drone" }];
     case "ls":
-      return [{ kind: "out", text: "about/  experience/  projects/  education/  skills/  contact/  drone.bin" }];
+      return [{ kind: "out", text: "about/  experience/  projects/  education/  skills/  contact/  drone.bin  quiz.sh" }];
     default:
       return [
         { kind: "err", text: `command not found: ${cmd}` },
@@ -87,7 +93,7 @@ function runCommand(raw: string, onLaunchGame: () => void): Line[] | "clear" | "
   }
 }
 
-export default function Terminal({ open, onClose, onLaunchGame }: TerminalProps) {
+export default function Terminal({ open, onClose, onLaunchGame, onLaunchQuiz }: TerminalProps) {
   const [lines, setLines] = useState<Line[]>(WELCOME);
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -111,7 +117,7 @@ export default function Terminal({ open, onClose, onLaunchGame }: TerminalProps)
     setHistIdx(-1);
     if (raw.trim()) setHistory((h) => [raw, ...h].slice(0, 50));
 
-    const result = runCommand(raw, onLaunchGame);
+    const result = runCommand(raw, onLaunchGame, onLaunchQuiz);
     if (result === "clear") {
       setLines([]);
       return;

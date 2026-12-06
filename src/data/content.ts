@@ -23,6 +23,7 @@ export const navigation = [
   { label: "Projects", href: "#projects" },
   { label: "Education", href: "#education" },
   { label: "Skills", href: "#skills" },
+  { label: "Play", href: "#play" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -123,6 +124,8 @@ export type Project = {
   highlights: string[];
   tags: string[];
   featured?: boolean;
+  /** An animated schematic shown with a featured project. */
+  visual?: "district-heating";
 };
 
 export const projects: Project[] = [
@@ -139,6 +142,7 @@ export const projects: Project[] = [
     ],
     tags: ["Python", "PyTorch", "Time series", "Anomaly detection", "Docker"],
     featured: true,
+    visual: "district-heating",
   },
   {
     title: "AR & Computer Vision for Industrial Maintenance",
@@ -152,6 +156,32 @@ export const projects: Project[] = [
     ],
     tags: ["AR", "OpenCV", "Computer vision", "Edge devices", "Localisation"],
     featured: true,
+  },
+  {
+    title: "WiFi Sensing Demo",
+    context: "Hackathon team project",
+    period: "2026 — in progress",
+    summary:
+      "Detecting people in a room from the way their bodies disturb WiFi signals, shown in a 3D view of the room. Built with a team on ESP32 boards and a Raspberry Pi 5.",
+    highlights: [
+      "Started with motion detection in a single room; the goal is to locate the people in it.",
+      "Real measurements only: no simulated or faked data in the demo.",
+    ],
+    tags: ["ESP32", "WiFi CSI", "Raspberry Pi 5", "3D visualisation"],
+  },
+  {
+    title: "Zapier Integration for Abler",
+    context: "Contract work · Abler",
+    period: "2026",
+    summary:
+      "A private Zapier integration for Abler, the Icelandic sports-club management platform, so clubs can push registrations, members, invoices and services into the rest of their tools without writing code.",
+    highlights: [
+      "Rebuilt the integration with the Zapier CLI in Node.js: polling triggers, searches and actions on Abler's REST API.",
+      "Fixed a client Zap that failed for clubs with more than ten services by replacing per-service lookups with one bounded request.",
+      "Mailchimp member sync that only uses each member's own email, deduplicated, and never a guardian's.",
+      "Test-first: local test suites, clean Zapier validation and read-only live checks against a test club before each release.",
+    ],
+    tags: ["Node.js", "Zapier Platform", "REST / OpenAPI", "Mailchimp", "Testing"],
   },
   {
     title: "Edge Object Detection on Raspberry Pi + Hailo-8",
