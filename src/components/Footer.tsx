@@ -15,7 +15,7 @@ export default function Footer({ onOpenTerminal }: FooterProps) {
         <button
           type="button"
           onClick={onOpenTerminal}
-          className="font-mono-ui inline-flex items-center gap-2 rounded-lg border border-transparent px-3 py-1.5 text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--border-color)] hover:text-[var(--accent)]"
+          className="pressable font-mono-ui inline-flex min-h-11 items-center gap-2 rounded-lg border border-transparent px-3 text-xs text-[var(--text-muted)] hover:border-[var(--border-color)] hover:text-[var(--accent)]"
           title="Open terminal (or press ` anywhere)"
         >
           <TerminalSquare size={14} aria-hidden="true" />
