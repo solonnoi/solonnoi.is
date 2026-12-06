@@ -1,23 +1,22 @@
-name: Build and publish
+name: Build and deploy
 
-# Builds the site on every push to main and puts the finished files on the
-# `deploy` branch. The web server pulls that branch every few minutes, so
-# GitHub never needs to log into the server.
+# On every push to main: build the site and copy it to the server over SSH.
+# The deploy key on the server only allows access to the site's own folder,
+# so the destination is that folder's root ("."), whatever its real path is.
+#
+# Secrets: DEPLOY_HOST, DEPLOY_PORT, DEPLOY_USER, DEPLOY_KNOWN_HOSTS, DEPLOY_SSH_KEY
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 concurrency:
-  group: publish
-  cancel-in-progress: true
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
-  publish:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,12 +29,53 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - name: Publish dist/ to the deploy branch
-        working-directory: dist
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
-          git init -q -b deploy
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Build of ${GITHUB_SHA::7}"
-          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" deploy
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Copy the site to the server
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          PORT: ${{ secrets.DEPLOY_PORT }}
+          USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          SSH="ssh -p ${PORT:-22} -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes"
+          DEST="$USER@$HOST:."
+          OPTS="-rltz --chmod=D755,F644 --exclude=.well-known/ --exclude=.git/"
+
+          deploy_rsync() {
+            # 1) New assets first, without index.html, so the live page never
+            #    points at files that aren't there yet.
+            rsync $OPTS --exclude=/index.html -e "$SSH" dist/ "$DEST" &&
+            # 2) Then index.html, and remove files from older builds.
+            rsync $OPTS --delete-after -e "$SSH" dist/ "$DEST"
+          }
+
+          deploy_sftp() {
+            # For servers that only allow SFTP for this user.
+            sudo apt-get install -y -qq lftp >/dev/null
+            lftp -e "set sftp:connect-program '$SSH -a -x'; set net:max-retries 2; \
+              mirror -R --exclude-glob index.html dist/ . ; \
+              put -O . dist/index.html ; \
+              mirror -R --delete --exclude-glob .well-known/ --exclude-glob .git/ dist/ . ; bye" \
+              "sftp://$USER:@$HOST"
+          }
+
+          if deploy_rsync; then
+            echo "Deployed with rsync."
+          else
+            echo "rsync was refused; trying SFTP."
+            deploy_sftp
+            echo "Deployed with SFTP."
+          fi
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
