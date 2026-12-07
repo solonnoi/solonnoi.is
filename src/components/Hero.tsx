@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
-import { hero, site } from "@/data/content";
+import { useContent, useLang, useT } from "@/i18n";
 import type { CSSProperties } from "react";
 
 function useLocalTime() {
@@ -43,6 +43,7 @@ const LOCK_AT = 750;
 const COUNT_MS = 650;
 
 function DetectPortrait() {
+  const t = useT();
   const [phase, setPhase] = useState<"scan" | "locked">("scan");
   const [conf, setConf] = useState(0);
 
@@ -77,12 +78,12 @@ function DetectPortrait() {
       <span className="corner bl" aria-hidden="true" />
       <span className="corner br" aria-hidden="true" />
       <span className="detect-label tabular" aria-hidden="true">
-        engineer · {conf.toFixed(2)}
+        {t("engineer", "ingeniør")} · {conf.toFixed(2)}
       </span>
       <div className="relative overflow-hidden rounded-lg">
         <img
           src="/solon.jpg"
-          alt="Portrait of Sólon Nói Sindrason"
+          alt={t("Portrait of Sólon Nói Sindrason", "Portræt af Sólon Nói Sindrason")}
           width={342}
           height={327}
           className="aspect-square w-full object-cover"
@@ -92,13 +93,16 @@ function DetectPortrait() {
       </div>
       <figcaption className="font-mono-ui mt-3 flex justify-between text-[11px] text-[var(--text-muted)]">
         <span>solon.jpg</span>
-        <span className="tabular">{phase === "scan" ? "scanning…" : "1 object detected"}</span>
+        <span className="tabular">{phase === "scan" ? t("scanning…", "scanner…") : t("1 object detected", "1 objekt fundet")}</span>
       </figcaption>
     </figure>
   );
 }
 
 export default function Hero() {
+  const { hero, site } = useContent();
+  const { lang } = useLang();
+  const t = useT();
   const time = useLocalTime();
   const word = useTicker(hero.ticker);
 
@@ -108,22 +112,32 @@ export default function Hero() {
         <div className="space-y-8">
           {/* Location / availability line */}
           <p style={enter(0, 0)} className="enter font-mono-ui tabular flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-muted)]">
-            <span>{site.location}</span>
+            <span>{t(site.location, "København, Danmark")}</span>
             {time && (
               <>
                 <span aria-hidden="true">·</span>
-                <span>{time} local</span>
+                <span>{time} {t("local", "lokal tid")}</span>
               </>
             )}
             <span aria-hidden="true">·</span>
-            <span>Automation Engineer at EFLA</span>
+            <span>{t("Automation Engineer at EFLA", "Automationsingeniør hos EFLA")}</span>
           </p>
 
           <div className="space-y-5">
             <h1 style={enter(60, 16)} className="enter max-w-3xl text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--text-primary)] sm:text-5xl lg:text-6xl">
-              I build practical software and{" "}
-              <span className="text-[var(--accent)]">embedded systems</span> for the
-              physical world.
+              {lang === "da" ? (
+                <>
+                  Jeg bygger praktisk software og{" "}
+                  <span className="text-[var(--accent)]">embedded systemer</span> til den
+                  fysiske verden.
+                </>
+              ) : (
+                <>
+                  I build practical software and{" "}
+                  <span className="text-[var(--accent)]">embedded systems</span> for the
+                  physical world.
+                </>
+              )}
             </h1>
             <p style={enter(180, 8)} className="enter max-w-2xl text-lg leading-8 text-[var(--text-secondary)]">
               {hero.sub}
@@ -133,22 +147,22 @@ export default function Hero() {
               className="enter font-mono-ui text-sm text-[var(--text-muted)]"
               aria-live="off"
             >
-              <span aria-hidden="true">&gt; </span>currently:{" "}
+              <span aria-hidden="true">&gt; </span>{t("currently", "lige nu")}:{" "}
               <span className="blink-cursor text-[var(--accent)]">{word}</span>
             </p>
           </div>
 
           <div style={enter(300, 6)} className="enter grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
             <a href="#projects" className="btn-primary col-span-2 justify-center">
-              View projects
+              {t("View projects", "Se projekter")}
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>
             <a href={site.cvPath} download className="btn-secondary justify-center">
               <Download size={16} aria-hidden="true" />
-              Download CV
+              {t("Download CV", "Download CV")}
             </a>
             <a href="#contact" className="btn-secondary justify-center">
-              Contact
+              {t("Contact", "Kontakt")}
             </a>
           </div>
         </div>

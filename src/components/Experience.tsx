@@ -1,13 +1,15 @@
 import Section from "./Section";
-import { experience } from "@/data/content";
+import { useContent, useT } from "@/i18n";
 
 /** A log, not a stack of cards: dates in the margin, work on the line. */
 export default function Experience() {
+  const { experience } = useContent();
+  const t = useT();
   return (
     <Section
       id="experience"
-      title="Work tied to operating systems in the real world."
-      copy="Commissioning, SCADA, startups, and teaching — all of it connected to infrastructure that has to keep running."
+      title={t("Work tied to operating systems in the real world.", "Arbejde bundet til systemer i drift.")}
+      copy={t("Commissioning, SCADA, startups, and teaching — all of it connected to infrastructure that has to keep running.", "Idriftsættelse, SCADA, startups og undervisning: alt sammen knyttet til infrastruktur, der skal blive ved med at køre.")}
       tinted
     >
       <ol className="mt-14 divide-y divide-[var(--border-color)] border-y border-[var(--border-color)]">
@@ -22,7 +24,7 @@ export default function Experience() {
               {item.current && (
                 <span className="inline-flex items-center gap-1.5 text-[var(--ok)]">
                   <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-                  active
+                  {t("active", "aktiv")}
                 </span>
               )}
             </div>

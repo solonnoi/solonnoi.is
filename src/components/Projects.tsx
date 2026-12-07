@@ -4,7 +4,8 @@ import Section from "./Section";
 import HeatNetwork from "./HeatNetwork";
 import TwinSchematic from "./TwinSchematic";
 import ProjectSketch from "./ProjectSketch";
-import { projects, type Media, type Project } from "@/data/content";
+import type { Media, Project } from "@/data/content";
+import { useContent, useT } from "@/i18n";
 
 export function ProjectMedia({ media, className = "" }: { media: Media; className?: string }) {
   return (
@@ -29,12 +30,13 @@ export function ProjectMedia({ media, className = "" }: { media: Media; classNam
 }
 
 function CaseStudyLink({ slug }: { slug: string }) {
+  const t = useT();
   return (
     <Link
       to={`/work/${slug}`}
       className="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)]"
     >
-      Read the case study
+      {t("Read the case study", "Læs casen")}
       <ArrowRight
         size={16}
         aria-hidden="true"
@@ -127,14 +129,16 @@ function ProjectEntry({ project }: { project: Project }) {
 }
 
 export default function Projects() {
+  const { projects } = useContent();
+  const t = useT();
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
 
   return (
     <Section
       id="projects"
-      title="Systems that shipped, ran, and were handed over."
-      copy="From a pipe-failure prediction that came true in the field, to SCADA at an operating airport, to object detection on a Raspberry Pi."
+      title={t("Systems that shipped, ran, and were handed over.", "Systemer, der blev leveret, kørte og blev overdraget.")}
+      copy={t("From a pipe-failure prediction that came true in the field, to SCADA at an operating airport, to object detection on a Raspberry Pi.", "Fra et forudsagt rørbrud, der skete i virkeligheden, til SCADA i en lufthavn i drift og objektgenkendelse på en Raspberry Pi.")}
     >
       <div className="mt-14 space-y-5">
         {featured.map((project) => (

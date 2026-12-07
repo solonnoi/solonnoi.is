@@ -1,9 +1,11 @@
 import Section from "./Section";
-import { about, education } from "@/data/content";
+import { useContent, useT } from "@/i18n";
 
 export default function About() {
+  const { about, education } = useContent();
+  const t = useT();
   return (
-    <Section id="about" title="Software and hardware, treated as one system.">
+    <Section id="about" title={t("Software and hardware, treated as one system.", "Software og hardware som ét system.")}>
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)] lg:gap-16">
         <div className="max-w-[68ch] space-y-5 text-base leading-8 text-[var(--text-secondary)]">
           {about.paragraphs.map((p) => (
@@ -12,7 +14,7 @@ export default function About() {
 
           <div data-reveal className="pt-6">
             <h3 className="font-mono-ui text-xs uppercase tracking-[0.16em] text-[var(--text-muted)]">
-              Education
+              {t("Education", "Uddannelse")}
             </h3>
             <ol className="mt-4 divide-y divide-[var(--border-color)] border-y border-[var(--border-color)]">
               {education.map((item) => (

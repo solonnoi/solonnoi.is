@@ -7,17 +7,19 @@ import Footer from "@/components/Footer";
 import HeatNetwork from "@/components/HeatNetwork";
 import TwinSchematic from "@/components/TwinSchematic";
 import { ProjectMedia } from "@/components/Projects";
-import { projects, site } from "@/data/content";
+import { useContent, useLang, useT } from "@/i18n";
 import { useReveal } from "@/hooks/use-reveal";
 import NotFound from "./NotFound";
 
 const enter = (delay: number, travel = 10): CSSProperties =>
   ({ "--d": `${delay}ms`, "--y": `${travel}px` }) as CSSProperties;
 
-const studies = projects.filter((p) => p.slug && p.caseStudy);
-
 export default function CaseStudy() {
   const { slug } = useParams();
+  const { projects, site } = useContent();
+  const { lang } = useLang();
+  const t = useT();
+  const studies = projects.filter((p) => p.slug && p.caseStudy);
   const index = studies.findIndex((p) => p.slug === slug);
   const project = studies[index];
   const next = studies.length > 1 ? studies[(index + 1) % studies.length] : undefined;
@@ -31,7 +33,7 @@ export default function CaseStudy() {
     };
   }, [project]);
 
-  useReveal([slug]);
+  useReveal([slug, lang]);
 
   if (!project?.caseStudy) return <NotFound />;
   const { caseStudy } = project;
@@ -52,7 +54,7 @@ export default function CaseStudy() {
               aria-hidden="true"
               className="transition-transform duration-200 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-0.5"
             />
-            All projects
+            {t("All projects", "Alle projekter")}
           </Link>
           <p style={enter(40, 0)} className="enter font-mono-ui tabular mt-10 text-xs text-[var(--text-muted)]">
             {project.context} · {project.period}
@@ -119,11 +121,11 @@ export default function CaseStudy() {
 
           <aside data-reveal className="h-fit space-y-6 md:sticky md:top-24">
             <div>
-              <p className="font-mono-ui text-xs uppercase tracking-[0.16em] text-[var(--text-muted)]">Role</p>
+              <p className="font-mono-ui text-xs uppercase tracking-[0.16em] text-[var(--text-muted)]">{t("Role", "Rolle")}</p>
               <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{caseStudy.role}</p>
             </div>
             <div>
-              <p className="font-mono-ui text-xs uppercase tracking-[0.16em] text-[var(--text-muted)]">Stack</p>
+              <p className="font-mono-ui text-xs uppercase tracking-[0.16em] text-[var(--text-muted)]">{t("Stack", "Teknologi")}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span key={tag} className="tech-tag">
@@ -142,7 +144,7 @@ export default function CaseStudy() {
             className="group mb-20 flex items-end justify-between gap-6 pt-8"
           >
             <span>
-              <span className="font-mono-ui block text-xs text-[var(--text-muted)]">Next case study</span>
+              <span className="font-mono-ui block text-xs text-[var(--text-muted)]">{t("Next case study", "Næste case")}</span>
               <span className="mt-2 block text-balance text-2xl font-semibold tracking-[-0.025em] transition-colors duration-200 group-hover:text-[var(--accent)] sm:text-3xl">
                 {next.title}
               </span>

@@ -10,12 +10,15 @@ import Terminal from "@/components/Terminal";
 import DroneGame from "@/components/DroneGame";
 import SignalGame from "@/components/SignalGame";
 import { useHashScroll, useReveal } from "@/hooks/use-reveal";
+import { useLang, useT } from "@/i18n";
 
 const Index = () => {
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [gameOpen, setGameOpen] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
-  useReveal();
+  const { lang } = useLang();
+  const t = useT();
+  useReveal([lang]);
   useHashScroll();
 
   // Easter egg: press ` (backtick) anywhere to toggle the hidden terminal.
@@ -41,7 +44,7 @@ const Index = () => {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-[var(--accent-foreground)]"
       >
-        Skip to content
+        {t("Skip to content", "Gå til indhold")}
       </a>
 
       <Nav />

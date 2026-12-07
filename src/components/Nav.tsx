@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { Download, Menu, X } from "lucide-react";
-import { navigation, site } from "@/data/content";
+import { useContent, useLang, useT } from "@/i18n";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const { navigation, site } = useContent();
+  const { lang, setLang } = useLang();
+  const t = useT();
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border-color)] bg-[color:var(--page-bg)]/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <a href="/#top" className="group flex items-baseline gap-2" aria-label="Home">
+        <a href="/#top" className="group flex items-baseline gap-2" aria-label={t("Home", "Forside")}>
           <span className="font-mono-ui text-sm font-medium text-[var(--accent)]">
             ~/{site.domain}
           </span>
@@ -18,7 +21,7 @@ export default function Nav() {
           </span>
         </a>
 
-        <nav aria-label="Section navigation" className="hidden md:block">
+        <nav aria-label={t("Section navigation", "Sektioner")} className="hidden md:block">
           <ul className="flex items-center gap-5 text-sm text-[var(--text-secondary)]">
             {navigation.map((item) => (
               <li key={item.href}>
@@ -34,6 +37,15 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setLang(lang === "da" ? "en" : "da")}
+            className="pressable font-mono-ui inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--surface-strong)] px-3 text-xs font-medium text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--border-strong)]"
+            aria-label={lang === "da" ? "Switch to English" : "Skift til dansk"}
+            lang={lang === "da" ? "en" : "da"}
+          >
+            {lang === "da" ? "EN" : "DA"}
+          </button>
           <ThemeToggle />
           <a
             href={site.cvPath}
@@ -48,7 +60,7 @@ export default function Nav() {
             className="pressable inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-color)] text-[var(--text-primary)] md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t("Close menu", "Luk menu") : t("Open menu", "Åbn menu")}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
@@ -57,7 +69,7 @@ export default function Nav() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile navigation" className="border-t border-[var(--border-color)] md:hidden">
+        <nav id="mobile-nav" aria-label={t("Mobile navigation", "Mobilmenu")} className="border-t border-[var(--border-color)] md:hidden">
           <ul className="mx-auto max-w-6xl space-y-1 px-4 py-3 sm:px-6">
             {navigation.map((item) => (
               <li key={item.href}>
