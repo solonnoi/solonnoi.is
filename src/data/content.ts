@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // All site content lives here. Edit this file to update the site — the
-// components only handle layout. Facts sourced from the CV (July 2026).
+// components only handle layout. Facts sourced from the CV (July 2026) and
+// the M.Sc. thesis (Aug 2026).
 // ---------------------------------------------------------------------------
 
 export const site = {
@@ -43,14 +44,14 @@ export const hero = {
 export const about = {
   paragraphs: [
     "I'm an Icelandic engineer based in Copenhagen with a combined background in electrical engineering and computer science. I like systems you can walk up to and touch: airport automation, district heating pipes, sensors on walls, cameras on Raspberry Pis. Most of my work sits on the boundary between software and the physical world.",
-    "At EFLA Consulting Engineers I've worked as an automation engineer since 2022 — full-time for two years, part-time since starting my master's — commissioning manager for a major automation expansion at Keflavík International Airport, SCADA/BMS delivery in Honeywell EBI, and digital twins in Autodesk Tandem. At Ceto Innovation, a DTU-based startup, I built a machine-learning predictive maintenance system for district heating that predicted a real pipe failure in the field.",
-    "I'm currently completing an M.Sc. in Computer Science and Engineering at DTU, focused on distributed real-time systems, embedded/IoT, and machine learning. My thesis is a low-power AR and computer vision system for industrial maintenance. Off the clock: former national champion in cyclocross (2019) and member of Iceland's national cycling team, 2017–2019.",
+    "I work full-time as an automation engineer at EFLA Consulting Engineers, where I've been since 2022 (part-time during my master's): commissioning manager for a major automation expansion at Keflavík International Airport, SCADA/BMS delivery in Honeywell EBI, and digital twins in Autodesk Tandem. At Ceto Innovation, a DTU-based startup, I built a machine-learning predictive maintenance system for district heating that predicted a real pipe failure in the field.",
+    "I hold an M.Sc. in Computer Science and Engineering from DTU, focused on distributed real-time systems, embedded/IoT, and machine learning. For my thesis, David Domingo Hansson and I rebuilt HoloLens-style AR maintenance guidance on a Raspberry Pi 5 with a Hailo-8 accelerator. Off the clock: former national champion in cyclocross (2019) and member of Iceland's national cycling team, 2017–2019.",
   ],
   facts: [
     { label: "Base", value: "Copenhagen, DK" },
-    { label: "Availability", value: "Finishing my M.Sc. in August 2026 — open to roles" },
+    { label: "Now", value: "Automation Engineer at EFLA" },
     { label: "Origin", value: "Reykjavík, IS" },
-    { label: "Degrees", value: "B.Sc. EE + B.Sc. CS, M.Sc. in progress (DTU)" },
+    { label: "Degrees", value: "B.Sc. EE + B.Sc. CS (UI), M.Sc. CS&E (DTU)" },
     { label: "Languages", value: "Icelandic (native), English (C2), Danish (B1), German (A2)" },
     { label: "Off-duty", value: "Cyclocross national champion 2019" },
   ],
@@ -71,7 +72,7 @@ export const experience: ExperienceItem[] = [
     period: "May 2022 — Present",
     title: "Automation Engineer",
     organization: "EFLA Consulting Engineers · Iceland",
-    blurb: "Engineering consultancy delivering automation, BMS, SCADA, and operational systems. Full-time until 2024, part-time alongside the M.Sc. since.",
+    blurb: "Engineering consultancy delivering automation, BMS, SCADA, and operational systems. Full-time, with a part-time stretch during the M.Sc.",
     details: [
       "Commissioning manager for a major automation system expansion at Keflavík International Airport — testing, documentation, troubleshooting, reliability checks, coordination, and system handover.",
       "Designed, configured, and deployed SCADA/BMS solutions in Honeywell EBI for real-time monitoring and control of building infrastructure.",
@@ -83,13 +84,12 @@ export const experience: ExperienceItem[] = [
     current: true,
   },
   {
-    period: "Feb 2026 — Present",
+    period: "Spring 2026",
     title: "Teaching Assistant",
     organization: "Technical University of Denmark",
     blurb: "Course: Distributed Real-Time Systems — timing, communication, concurrency, reliability, and distributed software.",
-    details: ["Main responsibility is supporting students in their projects."],
+    details: ["Supported students in their projects."],
     tags: ["Real-time systems", "Distributed systems"],
-    current: true,
   },
   {
     period: "Feb 2025 — Jan 2026",
@@ -206,35 +206,67 @@ export const projects: Project[] = [
   },
   {
     slug: "ar-maintenance",
-    title: "AR & Computer Vision for Industrial Maintenance",
-    context: "M.Sc. thesis · DTU",
+    title: "Low-Power AR for On\u2011site Drone Maintenance",
+    context: "M.Sc. thesis · DTU × AR Comply",
     period: "2026",
     summary:
-      "A low-power augmented-reality and computer vision system for on-site industrial maintenance: localisation, mapping, and aligning sensor data with spatial models under real edge-device constraints.",
+      "HoloLens-style AR maintenance guidance rebuilt on a Raspberry Pi 5 with a Hailo-8 accelerator: marker-based localisation, anchored instruction overlays, on-device component detection, and offline smart instructions, for about €200–250 in parts instead of a €3,500 headset.",
     highlights: [
-      "Explores whether low-power AR headsets can support maintenance using onboard sensing and computation.",
-      "OpenCV-based vision pipeline designed around tight power and compute budgets.",
+      "Detector at 93.4% mAP50 and 93 FPS on-device; the full loop runs at 29.4 FPS at full resolution on the Pi.",
+      "A moderate mix of real and synthetic training data beat both real-only and synthetic-heavy training.",
+      "Built with David Domingo Hansson, in collaboration with AR Comply (ARC XR ApS).",
     ],
-    tags: ["AR", "OpenCV", "Computer vision", "Edge devices", "Localisation"],
+    tags: ["Raspberry Pi 5", "Hailo-8", "OpenCV / ArUco", "YOLOv8n", "BlenderProc", "AR"],
     featured: true,
+    media: {
+      src: "/ar-build.jpg",
+      width: 2204,
+      height: 900,
+      alt: "Three photos: a red enclosure being 3D printed, the printed parts next to a bare Raspberry Pi, and the assembled unit with its camera on a mast",
+      caption: "Building the hardware: printing the enclosure, the parts next to a bare Pi, and the finished unit with its camera mast.",
+    },
     caseStudy: {
-      role: "M.Sc. thesis, Computer Science and Engineering · Technical University of Denmark · 2026",
+      role: "M.Sc. thesis with David Domingo Hansson · DTU Compute, in collaboration with AR Comply (ARC XR ApS) · 5 months, 2026",
       sections: [
         {
           heading: "The question",
-          body: "Can a low-power AR headset support on-site industrial maintenance using only its own onboard sensing and computation?",
+          body: "AR guidance for maintenance and assembly mostly runs on headsets like the Microsoft HoloLens 2: expensive, closed, and hard to run offline. AR Comply had a HoloLens-based guidance system for drone maintenance. Could its core capabilities run on an affordable, open, low-power board instead, with nothing leaving the local network?",
         },
         {
-          heading: "What it has to do",
+          heading: "What we built",
+          body: "A complete prototype on a Raspberry Pi 5 with a Hailo-8 AI accelerator, covering three capabilities: 3D localisation, AR visualisation, and smart instruction logic.",
           points: [
-            "Localise itself and map the space it is in.",
-            "Align sensor data with spatial models of the site, so the right information shows up in the right place.",
-            "Do all of that under real edge-device constraints: tight power and compute budgets.",
+            "Localisation with ArUco markers and solvePnP pose estimation, chosen over SLAM because SLAM would eat most of the Pi's compute.",
+            "A video-based AR overlay with anchored instruction panels, component labels, and assembly guidance, kept steady with smoothing, temporal validation, and distance-aware detail: the full panel up close, a small indicator from across the room.",
+            "Component recognition with a YOLOv8n detector compiled for the Hailo-8, trained on hand-annotated real images plus synthetic images rendered with BlenderProc from CAD models and 3D scans.",
+            "A rule-based instruction layer that reads the maintenance state from the camera, with a vision-language model on the local network for hints. No cloud.",
+            "Hands-free control: hold the crosshair on a marker while a ring fills to move to the next step.",
           ],
         },
         {
-          heading: "How",
-          body: "An OpenCV-based computer vision pipeline designed around those power and compute budgets from the start, rather than trimmed down afterwards.",
+          heading: "The hardware",
+          points: [
+            "Raspberry Pi 5, Hailo-8 AI HAT+, and a camera on a fixed mast, in a 3D-printed enclosure we designed and printed.",
+            "About 5–10 W in total and roughly €200–250 in parts, against about €3,500 for a HoloLens 2.",
+          ],
+        },
+        {
+          heading: "Results",
+          points: [
+            "The deployed detector reached 93.4% mAP50 at 93 frames per second on the device.",
+            "Training on three synthetic images per real one beat both real-only and synthetic-heavy training. That was the project's clearest quantitative finding.",
+            "With localisation, detection, and rendering running together, the whole loop runs at 29.4 FPS at full resolution.",
+            "Distance estimates within about 17 mm at the 0.5–1 m working range, and under 4% error out to 2 m.",
+            "The complete fetch-and-assemble workflow was validated through rounds of user testing with AR Comply.",
+          ],
+        },
+        {
+          heading: "A workflow, not just a demo",
+          body: "The thesis also lays out a repeatable route from any physical object to a working AR maintenance system. Where no CAD model exists, a structured-light 3D scan works as the source of synthetic training data. We applied it to two different drones, a fixed-wing drone shell and a modular quadcopter.",
+        },
+        {
+          heading: "What's left",
+          body: "The HoloLens capability set isn't tied to the HoloLens. The remaining gap to a shippable product is mostly form factor, detector robustness, and how many procedures it supports.",
         },
       ],
     },
@@ -342,12 +374,12 @@ export type EducationItem = {
 
 export const education: EducationItem[] = [
   {
-    period: "Sep 2024 — Aug 2026 (expected)",
+    period: "Sep 2024 — Aug 2026",
     title: "M.Sc. Computer Science and Engineering",
     organization: "Technical University of Denmark, Kongens Lyngby",
     details: [
       "Focus: software engineering, distributed and real-time systems, machine learning, data security, IoT, and systems connected to hardware.",
-      "Thesis: low-power AR and computer vision system for industrial maintenance.",
+      "Thesis: Low-Power Augmented Reality for On-site Drone Maintenance, with AR Comply.",
       "Average grade: 10.88 / 12.0 on the Danish 7-point scale.",
     ],
   },

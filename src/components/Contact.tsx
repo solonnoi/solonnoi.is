@@ -14,7 +14,7 @@ export default function Contact() {
     <Section
       id="contact"
       title="Let's build something that runs in the real world."
-      copy="I'm finishing my M.Sc. in August 2026 and open to roles around then — industrial software, predictive maintenance, embedded systems, SCADA, digital twins, or anything that spans software and hardware. Reach out."
+      copy="I'm working full-time at EFLA, but always up for a conversation about industrial software, predictive maintenance, embedded systems, SCADA, digital twins, or anything that spans software and hardware. Reach out."
       tinted
     >
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:max-w-3xl">
