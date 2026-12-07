@@ -13,9 +13,9 @@ import { Pause, Play } from "lucide-react";
 
 const PHASES = [
   { key: "sense", label: "Sense", ms: 2800, caption: "Sensors and controllers across the building produce live readings." },
-  { key: "collect", label: "Collect", ms: 2800, caption: "The readings are gathered from the building's operational systems." },
+  { key: "collect", label: "Collect", ms: 2800, caption: "Readings leave the building management system as ID, value, and timestamp." },
   { key: "map", label: "Map", ms: 3200, caption: "Each data stream is tied to the right asset and room in the 3D model." },
-  { key: "operate", label: "Operate", ms: 3800, caption: "The model shows the building's live state, instead of keeping 3D and data in separate systems." },
+  { key: "operate", label: "Operate", ms: 3800, caption: "Every room shows its live state and history in 3D. Control stays in the building management system." },
 ] as const;
 
 type Pt = readonly [number, number];
@@ -133,7 +133,7 @@ export default function TwinSchematic() {
           <path d={WIRE} className="hn-pipe" />
           <path d={WIRE} className="hn-flow tw-flow" />
           <rect x="300" y="112" width="80" height="36" rx="6" className="tw-hub" />
-          <text x="340" y="134" textAnchor="middle" className="hn-label">OT data</text>
+          <text x="340" y="134" textAnchor="middle" className="hn-label">BMS data</text>
 
           {/* The 3D model */}
           <text x="580" y="240" textAnchor="middle" className="hn-label tw-cap">3D model</text>

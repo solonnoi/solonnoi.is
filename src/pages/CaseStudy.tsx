@@ -97,6 +97,7 @@ export default function CaseStudy() {
                     ))}
                   </ul>
                 )}
+                {section.figure && <ProjectMedia media={section.figure} className="mt-8" />}
                 {section.link && (
                   <a
                     href={section.link.href}

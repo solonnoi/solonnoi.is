@@ -128,6 +128,7 @@ export type CaseStudySection = {
   body?: string;
   points?: string[];
   link?: { label: string; href: string };
+  figure?: Media;
 };
 
 export type CaseStudy = {
@@ -278,11 +279,11 @@ export const projects: Project[] = [
     context: "EFLA Consulting Engineers × Isavia",
     period: "2026",
     summary:
-      "A pilot digital twin in Autodesk Tandem for the new offices in Keflavík Airport's terminal: the BIM model linked to live data from the building management system, so temperature and air quality show up room by room.",
+      "A pilot digital twin in Autodesk Tandem for Isavia's new offices in Keflavík Airport's terminal: the BIM model linked to live data from the Honeywell EBI building management system, so temperature, air quality, and airflow show up room by room.",
     highlights: [
-      "Live temperature and air-quality readings from the building management system, tied to rooms and building systems in the 3D model.",
+      "Per-zone streams for temperature, CO₂, airflow, setpoints, and heating and cooling signals, tied to rooms and equipment in the 3D model.",
       "Led development and deployment, building on the SCADA/BMS and BACnet/IP work I do day to day at EFLA.",
-      "Presented with Sævar Örn Pálsson at BIM Ísland's BIM Skapalón event, held with EFLA and Isavia.",
+      "Presented with Sverrir Jónsson (Isavia) and Sævar Örn Pálsson at BIM Ísland's BIM Skapalón event.",
     ],
     tags: ["Autodesk Tandem", "Digital twin", "BIM", "BMS data", "IoT"],
     featured: true,
@@ -295,7 +296,7 @@ export const projects: Project[] = [
       caption: "The twin in Autodesk Tandem, live: each room coloured by its current temperature from the building management system.",
     },
     caseStudy: {
-      role: "Building control systems specialist at EFLA Consulting Engineers · Pilot for Isavia · With Sævar Örn Pálsson",
+      role: "Building control systems specialist at EFLA Consulting Engineers · Pilot for Isavia, with Sverrir Jónsson (Isavia) and Sævar Örn Pálsson (EFLA)",
       sections: [
         {
           heading: "The problem",
@@ -303,24 +304,42 @@ export const projects: Project[] = [
         },
         {
           heading: "What we built",
-          body: "A pilot digital twin for Isavia's new offices in the Leifur Eiríksson Air Terminal at Keflavík Airport, in Autodesk Tandem.",
+          body: "A pilot for Isavia's new offices on the fourth floor of the terminal's east wing: a contained space to learn fast and shape requirements for the projects that follow. In scope: ventilation, heating, and cooling, and the temperature and air quality they produce.",
           points: [
-            "The BIM model linked to measurement data from the building management system.",
-            "Temperature and air quality shown against specific rooms and building technical systems, live and as a heatmap across the floor.",
-            "I led development and deployment, connecting the OT data streams to the model's asset structure.",
+            "The BIM model of the rooms and systems, with IDs and properties, as the context.",
+            "Readings from the Honeywell EBI building management system and its controllers, exposed through a web service as ID, value, and timestamp.",
+            "A data-connection layer that transforms the readings and maps each one to the right ID, so every stream lands on the right room or piece of equipment.",
+            "Per-zone streams for airflow in and out, CO₂, temperature, setpoint, and heating and cooling signals, with history and a heatmap across the floor.",
+            "Tandem is for overview. Control stays in the building management system.",
+            "I led development and deployment.",
+          ],
+          figure: {
+            src: "/tandem-zone.jpg",
+            width: 1323,
+            height: 1090,
+            alt: "Top-down Tandem view of the office floor as a temperature heatmap, with a card for Zone 47 showing airflow in 50 L/s, airflow out 83 L/s, CO2 549.40 ppm, cooling signal 0%, heating signal 0%, setpoint 22 °C and temperature 22.7 °C, each updated 3 minutes ago",
+            caption: "One zone up close: airflow in and out, CO₂, setpoint, temperature, and heating and cooling signals, each a few minutes old.",
+          },
+        },
+        {
+          heading: "What we learned",
+          points: [
+            "Start with the use, not the technology. Pick one question operations needs answered, like where a deviation is and which equipment needs a look.",
+            "Keep the data trustworthy: the same IDs in the model and the measurement points, and clear ownership of updates when equipment or rooms change.",
+            "Tandem supports the maintenance processes. It doesn't replace them.",
           ],
         },
         {
           heading: "Why it matters",
           points: [
-            "Operators get one place to see indoor conditions in the context of the rooms and systems that cause them.",
-            "Better access to information gives a stronger basis for facility management, maintenance, and decisions.",
-            "It brings design, construction, and operations together over the building's whole life, rather than dropping the model at handover.",
+            "Operators get one place to see indoor conditions in the context of the rooms and systems that cause them, and a visual status that can speed up finding faults.",
+            "The BIM model from construction becomes a working operations tool instead of being dropped at handover, and daily use keeps it corrected and up to date.",
+            "The pilot is there to settle the questions that matter before scaling: what BIM must carry, what data to fetch and how often, where it's hosted and who controls access, and who maintains the connections and mapping.",
           ],
         },
         {
           heading: "Talking about it",
-          body: "Sævar Örn Pálsson and I presented the pilot at the first BIM Skapalón event, run by BIM Ísland with EFLA and Isavia in September 2026. We covered what the twin does, and what models and data need to meet to stay useful to facility operators over the long term.",
+          body: "Sverrir Jónsson from Isavia, Sævar Örn Pálsson, and I presented the pilot at the first BIM Skapalón event, run by BIM Ísland with EFLA and Isavia in September 2026: from BIM to a live operations model, and what models and data need to meet to stay useful to facility operators over the long term.",
           link: {
             label: "EFLA's write-up of the talk (in Icelandic)",
             href: "https://www.efla.is/frettir-og-blogg/stafraenir-tviburar-geta-breytt-rekstri-mannvirkja",
