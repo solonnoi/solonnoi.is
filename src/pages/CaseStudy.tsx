@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -96,6 +96,21 @@ export default function CaseStudy() {
                       <li key={pt.slice(0, 40)}>{pt}</li>
                     ))}
                   </ul>
+                )}
+                {section.link && (
+                  <a
+                    href={section.link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)]"
+                  >
+                    {section.link.label}
+                    <ArrowUpRight
+                      size={16}
+                      aria-hidden="true"
+                      className="transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5"
+                    />
+                  </a>
                 )}
               </section>
             ))}

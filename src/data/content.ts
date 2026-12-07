@@ -127,6 +127,7 @@ export type CaseStudySection = {
   heading: string;
   body?: string;
   points?: string[];
+  link?: { label: string; href: string };
 };
 
 export type CaseStudy = {
@@ -273,37 +274,57 @@ export const projects: Project[] = [
   },
   {
     slug: "digital-twin",
-    title: "Live Digital Twins in Autodesk Tandem",
-    context: "EFLA Consulting Engineers",
-    period: "2022 — present",
+    title: "Live Digital Twin for Keflavík Airport's New Offices",
+    context: "EFLA Consulting Engineers × Isavia",
+    period: "2026",
     summary:
-      "Led development and deployment of an IoT-based digital twin that connects 3D building models with real-time operational data, instead of treating them as separate systems.",
+      "A pilot digital twin in Autodesk Tandem for the new offices in Keflavík Airport's terminal: the BIM model linked to live data from the building management system, so temperature and air quality show up room by room.",
     highlights: [
-      "Live building and sensor data integrated into Autodesk Tandem digital twins.",
-      "OT data streams wired into 3D infrastructure models and asset structures.",
-      "Built on the same SCADA/BMS and BACnet/IP work I do day to day at EFLA.",
+      "Live temperature and air-quality readings from the building management system, tied to rooms and building systems in the 3D model.",
+      "Led development and deployment, building on the SCADA/BMS and BACnet/IP work I do day to day at EFLA.",
+      "Presented with Sævar Örn Pálsson at BIM Ísland's BIM Skapalón event, held with EFLA and Isavia.",
     ],
-    tags: ["Autodesk Tandem", "Digital twin", "IoT", "OT data", "BACnet/IP"],
+    tags: ["Autodesk Tandem", "Digital twin", "BIM", "BMS data", "IoT"],
     featured: true,
     visual: "digital-twin",
+    media: {
+      src: "/tandem-twin.jpg",
+      width: 1800,
+      height: 872,
+      alt: "Autodesk Tandem 3D view of an L-shaped office floor, each room coloured by its live temperature from about 19.8 to 23.3 °C, with sensor markers in the rooms",
+      caption: "The twin in Autodesk Tandem, live: each room coloured by its current temperature from the building management system.",
+    },
     caseStudy: {
-      role: "Automation Engineer at EFLA Consulting Engineers · Led development and deployment",
+      role: "Building control systems specialist at EFLA Consulting Engineers · Pilot for Isavia · With Sævar Örn Pálsson",
       sections: [
         {
           heading: "The problem",
-          body: "A building's 3D model and its live operational data usually live in separate systems. The model knows where every asset and room is; the building management system knows what each sensor is reading right now. Neither tells the whole story on its own.",
+          body: "When a building is handed over, much of the design and construction information gets lost, and the 3D model and the building management system end up as separate worlds. The model knows where every room and piece of equipment is; the BMS knows what every sensor reads right now. Neither tells the whole story on its own.",
         },
         {
-          heading: "What I did",
+          heading: "What we built",
+          body: "A pilot digital twin for Isavia's new offices in the Leifur Eiríksson Air Terminal at Keflavík Airport, in Autodesk Tandem.",
           points: [
-            "Led development and deployment of an IoT-based digital twin in Autodesk Tandem.",
-            "Integrated live building and sensor data into the twin, connecting OT data streams with 3D infrastructure models.",
-            "Tied each data stream to the asset structure in the model, so a reading belongs to a specific piece of equipment in a specific room.",
+            "The BIM model linked to measurement data from the building management system.",
+            "Temperature and air quality shown against specific rooms and building technical systems, live and as a heatmap across the floor.",
+            "I led development and deployment, connecting the OT data streams to the model's asset structure.",
           ],
         },
         {
-          heading: "Why it fits",
-          body: "It sits on the same ground as the rest of my work at EFLA: designing and deploying SCADA/BMS solutions in Honeywell EBI, and working with networked sensors, controllers, alarms, and BACnet/IP integrations in production environments. The twin is where that data finally meets the building it describes.",
+          heading: "Why it matters",
+          points: [
+            "Operators get one place to see indoor conditions in the context of the rooms and systems that cause them.",
+            "Better access to information gives a stronger basis for facility management, maintenance, and decisions.",
+            "It brings design, construction, and operations together over the building's whole life, rather than dropping the model at handover.",
+          ],
+        },
+        {
+          heading: "Talking about it",
+          body: "Sævar Örn Pálsson and I presented the pilot at the first BIM Skapalón event, run by BIM Ísland with EFLA and Isavia in September 2026. We covered what the twin does, and what models and data need to meet to stay useful to facility operators over the long term.",
+          link: {
+            label: "EFLA's write-up of the talk (in Icelandic)",
+            href: "https://www.efla.is/frettir-og-blogg/stafraenir-tviburar-geta-breytt-rekstri-mannvirkja",
+          },
         },
       ],
     },
