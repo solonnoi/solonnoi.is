@@ -547,6 +547,102 @@
   }
 }
 
+/* Digital twin schematic (TwinSchematic.tsx). Reuses the hn-* pipe, flow,
+   label and progress styles from the heat network. */
+@layer components {
+  .twin {
+    --hn-pipe: var(--border-strong);
+    --hn-flow: var(--accent);
+    --tw-h0: color-mix(in srgb, var(--accent) 14%, var(--surface-strong));
+    --tw-h1: color-mix(in srgb, var(--accent) 38%, var(--surface-strong));
+    --tw-h2: color-mix(in srgb, var(--amber) 70%, var(--surface-strong));
+  }
+  .twin .hn-flow { animation-play-state: paused; opacity: 0; transition: opacity 300ms ease; }
+  .twin[data-running="true"] .hn-flow { animation-play-state: running; }
+  .twin:is([data-phase="collect"], [data-phase="map"], [data-phase="operate"]) .hn-flow { opacity: 1; }
+
+  .tw-cap { fill: var(--text-muted); }
+  .tw-room { fill: var(--surface-strong); stroke: var(--border-strong); stroke-width: 1.25; }
+  .tw-ground { stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
+
+  .tw-sensor {
+    fill: var(--surface-strong);
+    stroke: var(--accent);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: fill 300ms ease;
+  }
+  .twin[data-phase="sense"][data-running="true"] .tw-sensor {
+    animation: tw-ping 1.4s var(--ease-out) infinite;
+  }
+  @keyframes tw-ping {
+    0% { fill: var(--accent); transform: scale(1.35); }
+    60%, 100% { fill: var(--surface-strong); transform: scale(1); }
+  }
+  .twin:is([data-phase="collect"], [data-phase="map"], [data-phase="operate"]) .tw-sensor { fill: var(--accent); }
+
+  .tw-hub {
+    fill: var(--surface-strong);
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+    transition: fill 300ms ease, stroke 300ms ease;
+  }
+  .twin:not([data-phase="sense"]) .tw-hub { fill: var(--accent-soft); stroke: var(--accent); }
+
+  .tw-slab-side { fill: var(--border-color); stroke: var(--border-strong); stroke-width: 1; stroke-linejoin: round; }
+  .tw-iso {
+    fill: var(--surface-strong);
+    stroke: var(--border-strong);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    transition: fill 450ms var(--ease-out), stroke 300ms ease;
+  }
+  .twin[data-phase="map"] .tw-iso.is-mapped { fill: var(--tw-h1); stroke: var(--accent); stroke-width: 2; }
+  .twin[data-phase="operate"] .tw-iso.h0 { fill: var(--tw-h0); }
+  .twin[data-phase="operate"] .tw-iso.h1 { fill: var(--tw-h1); }
+  .twin[data-phase="operate"] .tw-iso.h2 { fill: var(--tw-h2); }
+  .twin:not([data-phase="operate"]) .tw-iso { transition-delay: 0ms !important; }
+
+  /* The mapping link draws itself from the sensor to its room. */
+  .tw-link {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .twin[data-phase="map"] .tw-link {
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1100ms var(--ease-in-out) 150ms, opacity 200ms ease;
+  }
+
+  .tw-live {
+    position: absolute;
+    right: 12px;
+    top: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .twin[data-phase="operate"] .tw-live { opacity: 1; }
+  .tw-live-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--ok); }
+  .twin[data-phase="operate"][data-running="true"] .tw-live-dot { animation: tw-blink 1.2s ease-in-out infinite; }
+  @keyframes tw-blink { 50% { opacity: 0.25; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .twin .tw-sensor, .twin .tw-live-dot { animation: none !important; }
+    .tw-link { transition: none !important; }
+  }
+}
+
 /* Signal or Noise (SignalGame.tsx, Play.tsx) */
 @layer components {
   .btn-primary:disabled {

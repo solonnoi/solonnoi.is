@@ -145,7 +145,7 @@ export type Project = {
   tags: string[];
   featured?: boolean;
   /** An animated schematic shown with a featured project. */
-  visual?: "district-heating";
+  visual?: "district-heating" | "digital-twin";
   /** A real screenshot or photo of the thing. */
   media?: Media;
   caseStudy?: CaseStudy;
@@ -272,6 +272,43 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "digital-twin",
+    title: "Live Digital Twins in Autodesk Tandem",
+    context: "EFLA Consulting Engineers",
+    period: "2022 — present",
+    summary:
+      "Led development and deployment of an IoT-based digital twin that connects 3D building models with real-time operational data, instead of treating them as separate systems.",
+    highlights: [
+      "Live building and sensor data integrated into Autodesk Tandem digital twins.",
+      "OT data streams wired into 3D infrastructure models and asset structures.",
+      "Built on the same SCADA/BMS and BACnet/IP work I do day to day at EFLA.",
+    ],
+    tags: ["Autodesk Tandem", "Digital twin", "IoT", "OT data", "BACnet/IP"],
+    featured: true,
+    visual: "digital-twin",
+    caseStudy: {
+      role: "Automation Engineer at EFLA Consulting Engineers · Led development and deployment",
+      sections: [
+        {
+          heading: "The problem",
+          body: "A building's 3D model and its live operational data usually live in separate systems. The model knows where every asset and room is; the building management system knows what each sensor is reading right now. Neither tells the whole story on its own.",
+        },
+        {
+          heading: "What I did",
+          points: [
+            "Led development and deployment of an IoT-based digital twin in Autodesk Tandem.",
+            "Integrated live building and sensor data into the twin, connecting OT data streams with 3D infrastructure models.",
+            "Tied each data stream to the asset structure in the model, so a reading belongs to a specific piece of equipment in a specific room.",
+          ],
+        },
+        {
+          heading: "Why it fits",
+          body: "It sits on the same ground as the rest of my work at EFLA: designing and deploying SCADA/BMS solutions in Honeywell EBI, and working with networked sensors, controllers, alarms, and BACnet/IP integrations in production environments. The twin is where that data finally meets the building it describes.",
+        },
+      ],
+    },
+  },
+  {
     title: "WiFi Sensing Demo",
     context: "Hackathon team project",
     period: "2026 — in progress",
@@ -326,18 +363,6 @@ export const projects: Project[] = [
       height: 289,
       alt: "Aerial view of the terminal at Keflavík International Airport with aircraft at the gates",
     },
-  },
-  {
-    title: "Autodesk Tandem Digital Twin",
-    context: "EFLA Consulting Engineers",
-    period: "2022 — present",
-    summary:
-      "Led development and deployment of an IoT-based digital twin that connects 3D building models with real-time operational data instead of treating them as separate systems.",
-    highlights: [
-      "OT data streams wired into 3D infrastructure models and asset structures.",
-      "Work at the boundary between software, infrastructure, and building operations.",
-    ],
-    tags: ["Autodesk Tandem", "Digital twin", "IoT", "OT data"],
   },
   {
     title: "Senior Homecare IoT Prototype",

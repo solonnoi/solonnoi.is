@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import Section from "./Section";
 import HeatNetwork from "./HeatNetwork";
+import TwinSchematic from "./TwinSchematic";
 import { projects, type Media, type Project } from "@/data/content";
 
 export function ProjectMedia({ media, className = "" }: { media: Media; className?: string }) {
@@ -68,9 +69,9 @@ function Highlights({ items }: { items: string[] }) {
 function FeaturedProject({ project }: { project: Project }) {
   return (
     <article data-reveal className="card-surface grid gap-8 p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:p-10">
-      {project.visual === "district-heating" && (
+      {project.visual && (
         <div className="md:col-span-2">
-          <HeatNetwork />
+          {project.visual === "district-heating" ? <HeatNetwork /> : <TwinSchematic />}
         </div>
       )}
       <div>

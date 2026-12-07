@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import HeatNetwork from "@/components/HeatNetwork";
+import TwinSchematic from "@/components/TwinSchematic";
 import { ProjectMedia } from "@/components/Projects";
 import { projects, site } from "@/data/content";
 import { useReveal } from "@/hooks/use-reveal";
@@ -67,11 +68,11 @@ export default function CaseStudy() {
           </p>
         </header>
 
-        {(project.visual === "district-heating" || project.media) && (
+        {(project.visual || project.media) && (
           <div className="space-y-6">
-            {project.visual === "district-heating" && (
+            {project.visual && (
               <div style={enter(260, 0)} className="enter card-surface p-4 sm:p-6">
-                <HeatNetwork />
+                {project.visual === "district-heating" ? <HeatNetwork /> : <TwinSchematic />}
               </div>
             )}
             {project.media && <ProjectMedia media={project.media} />}
