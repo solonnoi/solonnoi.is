@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Section from "./Section";
 import HeatNetwork from "./HeatNetwork";
 import TwinSchematic from "./TwinSchematic";
+import ProjectSketch from "./ProjectSketch";
 import { projects, type Media, type Project } from "@/data/content";
 
 export function ProjectMedia({ media, className = "" }: { media: Media; className?: string }) {
@@ -74,6 +75,9 @@ function FeaturedProject({ project }: { project: Project }) {
           {project.visual === "district-heating" ? <HeatNetwork /> : <TwinSchematic />}
         </div>
       )}
+      {!project.visual && project.media && (
+        <ProjectMedia media={project.media} className="md:col-span-2" />
+      )}
       <div>
         <p className="font-mono-ui tabular text-xs text-[var(--text-muted)]">{project.period}</p>
         <h3 className="mt-3 text-balance text-2xl font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl">
@@ -101,7 +105,11 @@ function FeaturedProject({ project }: { project: Project }) {
 function ProjectEntry({ project }: { project: Project }) {
   return (
     <article data-reveal="rule" className="flex flex-col pt-6">
-      {project.media && <ProjectMedia media={project.media} className="mb-6" />}
+      {project.media ? (
+        <ProjectMedia media={project.media} className="mb-6" />
+      ) : (
+        project.sketch && <ProjectSketch kind={project.sketch} className="mb-6" />
+      )}
       <p className="font-mono-ui tabular text-xs text-[var(--text-muted)]">{project.period}</p>
       <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
         {project.title}

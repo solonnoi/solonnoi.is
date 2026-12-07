@@ -150,6 +150,8 @@ export type Project = {
   visual?: "district-heating" | "digital-twin";
   /** A real screenshot or photo of the thing. */
   media?: Media;
+  /** A drawn schematic, for projects without a photo yet. */
+  sketch?: "wifi" | "zapier" | "homecare" | "matarspor";
   caseStudy?: CaseStudy;
 };
 
@@ -218,7 +220,7 @@ export const projects: Project[] = [
       "A moderate mix of real and synthetic training data beat both real-only and synthetic-heavy training.",
       "Built with David Domingo Hansson, in collaboration with AR Comply (ARC XR ApS).",
     ],
-    tags: ["Raspberry Pi 5", "Hailo-8", "OpenCV / ArUco", "YOLOv8n", "BlenderProc", "AR"],
+    tags: ["Raspberry Pi 5", "Hailo-8", "OpenCV / ArUco", "YOLOv8n", "ONNX", "BlenderProc", "Python"],
     featured: true,
     media: {
       src: "/ar-build.jpg",
@@ -232,43 +234,45 @@ export const projects: Project[] = [
       sections: [
         {
           heading: "The question",
-          body: "AR guidance for maintenance and assembly mostly runs on headsets like the Microsoft HoloLens 2: expensive, closed, and hard to run offline. AR Comply had a HoloLens-based guidance system for drone maintenance. Could its core capabilities run on an affordable, open, low-power board instead, with nothing leaving the local network?",
+          body: "AR guidance for maintenance runs mostly on headsets like the HoloLens 2: expensive, closed, and hard to run offline. Could AR Comply's HoloLens-based drone maintenance guidance run on a cheap, open, low-power board instead, fully offline?",
         },
         {
           heading: "What we built",
-          body: "A complete prototype on a Raspberry Pi 5 with a Hailo-8 AI accelerator, covering three capabilities: 3D localisation, AR visualisation, and smart instruction logic.",
+          body: "A Raspberry Pi 5 with a Hailo-8 accelerator and a camera, in a 3D-printed case: about 5–10 W and €200–250 in parts. It walks a technician through fetching the right parts and assembling them.",
           points: [
-            "Localisation with ArUco markers and solvePnP pose estimation, chosen over SLAM because SLAM would eat most of the Pi's compute.",
-            "A video-based AR overlay with anchored instruction panels, component labels, and assembly guidance, kept steady with smoothing, temporal validation, and distance-aware detail: the full panel up close, a small indicator from across the room.",
-            "Component recognition with a YOLOv8n detector compiled for the Hailo-8, trained on hand-annotated real images plus synthetic images rendered with BlenderProc from CAD models and 3D scans.",
-            "A rule-based instruction layer that reads the maintenance state from the camera, with a vision-language model on the local network for hints. No cloud.",
-            "Hands-free control: hold the crosshair on a marker while a ring fills to move to the next step.",
+            "Localisation with ArUco markers and solvePnP, chosen over SLAM to save compute.",
+            "Anchored instruction panels with video previews, steadied by smoothing and simplified at a distance.",
+            "A YOLOv8n detector on the Hailo-8 that confirms each part is fetched and each step is assembled.",
+            "Offline hints from a small vision-language model on the local network, plus hands-free control: hold the crosshair on a marker to go to the next step.",
           ],
         },
         {
-          heading: "The hardware",
+          heading: "Teaching it to see",
+          body: "Real photos, collected in rounds driven by what the prototype got wrong, plus synthetic images rendered with BlenderProc from CAD models or a 3D scan.",
           points: [
-            "Raspberry Pi 5, Hailo-8 AI HAT+, and a camera on a fixed mast, in a 3D-printed enclosure we designed and printed.",
-            "About 5–10 W in total and roughly €200–250 in parts, against about €3,500 for a HoloLens 2.",
+            "Mixing three synthetic images per real one gave the best detector: 92.6%, against 89.3% for real only and 28.9% for synthetic only. Too much synthetic data (9×) dropped it to 81.9%.",
+            "Where there was no CAD model, a structured-light scan worked as the source: 90.0% with real photos, against 78.6% for real only.",
           ],
+          figure: {
+            src: "/ar-scan.jpg",
+            width: 1400,
+            height: 1050,
+            alt: "A white fixed-wing drone shell lit by a structured-light pattern, lying on tables draped in black cloth in a lab",
+            caption: "3D-scanning a fixed-wing drone shell at DTU's SeeMaLab for synthetic training data.",
+          },
+        },
+        {
+          heading: "Making it fast",
+          body: "The first full loop ran at about 13 FPS, and drawing the overlays turned out to cost more than the AI. Blending only where each panel sits, and running detection on the Hailo in parallel with marker tracking on the CPU, made it 2.3× faster.",
         },
         {
           heading: "Results",
           points: [
-            "The deployed detector reached 93.4% mAP50 at 93 frames per second on the device.",
-            "Training on three synthetic images per real one beat both real-only and synthetic-heavy training. That was the project's clearest quantitative finding.",
-            "With localisation, detection, and rendering running together, the whole loop runs at 29.4 FPS at full resolution.",
-            "Distance estimates within about 17 mm at the 0.5–1 m working range, and under 4% error out to 2 m.",
-            "The complete fetch-and-assemble workflow was validated through rounds of user testing with AR Comply.",
+            "93.4% mAP50 at 93 FPS for the detector on the Pi; 29.4 FPS for the whole loop at full resolution.",
+            "Distance estimates within about 17 mm at working range.",
+            "The full fetch-and-assemble workflow validated through rounds of user testing with AR Comply.",
+            "Bottom line: the HoloLens capability set isn't tied to the HoloLens. What's left is form factor, robustness, and more procedures.",
           ],
-        },
-        {
-          heading: "A workflow, not just a demo",
-          body: "The thesis also lays out a repeatable route from any physical object to a working AR maintenance system. Where no CAD model exists, a structured-light 3D scan works as the source of synthetic training data. We applied it to two different drones, a fixed-wing drone shell and a modular quadcopter.",
-        },
-        {
-          heading: "What's left",
-          body: "The HoloLens capability set isn't tied to the HoloLens. The remaining gap to a shippable product is mostly form factor, detector robustness, and how many procedures it supports.",
         },
       ],
     },
@@ -359,6 +363,7 @@ export const projects: Project[] = [
       "Real measurements only: no simulated or faked data in the demo.",
     ],
     tags: ["ESP32", "WiFi CSI", "Raspberry Pi 5", "3D visualisation"],
+    sketch: "wifi",
   },
   {
     title: "Zapier Integration for Abler",
@@ -373,18 +378,7 @@ export const projects: Project[] = [
       "Test-first: local test suites, clean Zapier validation and read-only live checks against a test club before each release.",
     ],
     tags: ["Node.js", "Zapier Platform", "REST / OpenAPI", "Mailchimp", "Testing"],
-  },
-  {
-    title: "Edge Object Detection on Raspberry Pi + Hailo-8",
-    context: "DTU project work",
-    period: "2025",
-    summary:
-      "YOLO object detection exported to ONNX and deployed on Raspberry Pi with Hailo-8 acceleration for low-power edge inference.",
-    highlights: [
-      "Full path from model to device: training, ONNX export, deployment, Linux tooling.",
-      "Hailo-8 acceleration for real-time inference within a low-power envelope.",
-    ],
-    tags: ["YOLO", "ONNX", "Raspberry Pi", "Hailo-8", "Linux"],
+    sketch: "zapier",
   },
   {
     title: "Keflavík Airport Automation Expansion",
@@ -415,6 +409,7 @@ export const projects: Project[] = [
       "Low-power design: deep sleep cycles and event-driven wake-ups.",
     ],
     tags: ["ESP32", "ESP-IDF", "FreeRTOS", "MQTT", "BLE", "Raspberry Pi"],
+    sketch: "homecare",
   },
   {
     title: "Matarspor / Eldar",
@@ -427,6 +422,7 @@ export const projects: Project[] = [
       "Practical software/hardware crossover beyond infrastructure projects.",
     ],
     tags: ["Angular.js", "Product delivery", "IoT"],
+    sketch: "matarspor",
   },
 ];
 
