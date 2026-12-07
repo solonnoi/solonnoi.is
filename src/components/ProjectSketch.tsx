@@ -62,13 +62,13 @@ function Zapier() {
           <text x="70" y={112 + i * 36} className="sk-label">{t}</text>
         </g>
       ))}
-      <path d="M210 146 H262" className="sk-wire" />
-      <path d="M210 146 H262" className="sk-flow" />
-      <rect x="262" y="106" width="110" height="80" rx="8" className="sk-box is-accent" />
-      <text x="317" y="140" textAnchor="middle" className="sk-label is-accent">Zapier</text>
-      <text x="317" y="160" textAnchor="middle" className="sk-label">triggers · actions</text>
-      <path d="M372 146 H410 V86 H440 M410 146 H440 M410 146 V206 H440" className="sk-wire" />
-      <path d="M372 146 H410 V86 H440 M410 146 H440 M410 146 V206 H440" className="sk-flow" />
+      <path d="M210 146 H236" className="sk-wire" />
+      <path d="M210 146 H236" className="sk-flow" />
+      <rect x="236" y="106" width="160" height="80" rx="8" className="sk-box is-accent" />
+      <text x="316" y="140" textAnchor="middle" className="sk-label is-accent">Zapier</text>
+      <text x="316" y="162" textAnchor="middle" className="sk-label">triggers · actions</text>
+      <path d="M396 146 H418 V86 H440 M418 146 H440 M418 146 V206 H440" className="sk-wire" />
+      <path d="M396 146 H418 V86 H440 M418 146 H440 M418 146 V206 H440" className="sk-flow" />
       <rect x="440" y="66" width="140" height="40" rx="6" className="sk-box" />
       <text x="510" y="91" textAnchor="middle" className="sk-label is-strong">Mailchimp</text>
       <rect x="440" y="126" width="140" height="40" rx="6" className="sk-box is-ghost" />
