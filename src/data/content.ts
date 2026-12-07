@@ -353,17 +353,24 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "WiFi Sensing Demo",
-    context: "Hackathon team project",
-    period: "2026 — in progress",
+    title: "Wision: Wi-Fi Sensing",
+    context: "24-hour hackathon · team of three",
+    period: "2026",
     summary:
-      "Detecting people in a room from the way their bodies disturb WiFi signals, shown in a 3D view of the room. Built with a team on ESP32 boards and a Raspberry Pi 5.",
+      "Every building already has Wi-Fi, and a person walking through it leaves a trace in the signal. We put a handful of cheap ESP32 boards in a flat, recorded the room empty, and ended up with a live 3D floor plan that shows when someone walks in. No cameras, nothing to wear.",
     highlights: [
-      "Started with motion detection in a single room; the goal is to locate the people in it.",
-      "Real measurements only: no simulated or faked data in the demo.",
+      "One room working for real on live Wi-Fi CSI data; the rest of the pitch shown as a simulation.",
+      "The pitch: heatmaps of where people go and stop in stores and museums, with the floor plan read by Claude from an uploaded blueprint.",
+      "Built with Sophus Ingi and Sigfinnur G. We didn't win, but got great feedback from the judges.",
     ],
-    tags: ["ESP32", "WiFi CSI", "Raspberry Pi 5", "3D visualisation"],
-    sketch: "wifi",
+    tags: ["ESP32", "Wi-Fi CSI", "Python", "Three.js", "Claude API"],
+    media: {
+      src: "/wifi-sensing.jpg",
+      width: 756,
+      height: 352,
+      alt: "Live 3D wireframe floor plan of a flat, with a glowing orange trail through the hallway where a person walked",
+      caption: "The live 3D floor plan: the glow is a person walking down the hall, picked up from the Wi-Fi signal.",
+    },
   },
   {
     title: "Zapier Integration for Abler",
